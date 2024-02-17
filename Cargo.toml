@@ -5,3 +5,4 @@ edition = "2021"
 
 [dependencies]
 matane-core = { path = "matane-core" }
+matane-kanjidic = { path = "matane-kanjidic" }
