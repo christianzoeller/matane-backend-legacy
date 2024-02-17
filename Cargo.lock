@@ -3,5 +3,12 @@
 version = 3
 
 [[package]]
+name = "matane-core"
+version = "0.1.0"
+
+[[package]]
 name = "matane-rs"
 version = "0.1.0"
+dependencies = [
+ "matane-core",
+]
