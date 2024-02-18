@@ -1,93 +1,93 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
-struct File {
-    header: Header,
-    characters: Vec<Character>
+pub struct File {
+    pub header: Header,
+    pub kanji: Vec<Kanji>
 }
 
 #[derive(Serialize, Deserialize)]
-struct Header {
-    file_version: u32,
-    database_version: String,
-    date_of_creation: String
+pub struct Header {
+    pub file_version: u32,
+    pub database_version: String,
+    pub date_of_creation: String
 }
 
 #[derive(Serialize, Deserialize)]
-struct Character {
-    id: u32,
-    literal: String,
-    codepoint: Vec<CodePoint>,
-    radical: Vec<Radical>,
-    misc: Misc,
-    dic_number: Option<Vec<DictionaryReference>>,
-    query_code: Option<Vec<QueryCode>>,
-    reading_meaning: Option<ReadingMeaning>
+pub struct Kanji {
+    pub id: u32,
+    pub literal: String,
+    pub codepoints: Vec<CodePoint>,
+    pub radicals: Vec<Radical>,
+    pub misc: Misc,
+    pub dictionary_references: Option<Vec<DictionaryReference>>,
+    pub query_codes: Option<Vec<QueryCode>>,
+    pub reading_meaning: Option<ReadingMeaning>
 }
 
 #[derive(Serialize, Deserialize)]
-struct CodePoint {
-    cp_type: String,
-    cp_value: String
+pub struct CodePoint {
+    pub code_point_type: String,
+    pub code_point: String
 }
 
 #[derive(Serialize, Deserialize)]
-struct Radical {
-    rad_type: String,
-    rad_value: String
+pub struct Radical {
+    pub radical_type: String,
+    pub radical: String
 }
 
 #[derive(Serialize, Deserialize)]
-struct Misc {
-    grade: Option<u8>,
-    stroke_count: Vec<u8>,
-    variant: Option<Vec<Variant>>,
-    freq: Option<u8>,
-    rad_name: Option<Vec<String>>,
-    jlpt: Option<u8>
+pub struct Misc {
+    pub grade: Option<u8>,
+    pub stroke_counts: Vec<u8>,
+    pub variants: Option<Vec<Variant>>,
+    pub frequency: Option<u16>,
+    pub radical_names: Option<Vec<String>>,
+    pub legacy_jlpt: Option<u8>
 }
 
 #[derive(Serialize, Deserialize)]
-struct Variant {
-    var_type: String,
-    variant: String
+pub struct Variant {
+    pub variant_type: String,
+    pub variant: String
 }
 
 #[derive(Serialize, Deserialize)]
-struct DictionaryReference {
-    dic_ref: String,
-    dr_type: String,
-    m_vol: Option<u8>,
-    m_page: Option<u8>
+pub struct DictionaryReference {
+    pub dictionary_reference: String,
+    pub dictionary: String,
+    pub moro_volume: Option<u16>,
+    pub moro_page: Option<u16>
 }
 
 #[derive(Serialize, Deserialize)]
-struct QueryCode {
-    qc_type: String,
-    q_code: String,
-    skip_misclass: Option<String>
+pub struct QueryCode {
+    pub query_code_type: String,
+    pub query_code: String,
+    pub skip_misclassification: Option<String>
 }
 
 #[derive(Serialize, Deserialize)]
-struct ReadingMeaning {
-    rmgroup: Option<Vec<ReadingMeaningGroup>>,
-    nanori: Option<Vec<String>>
+pub struct ReadingMeaning {
+    pub groups: Option<Vec<ReadingMeaningGroup>>,
+    pub nanori: Option<Vec<String>>
 }
 
 #[derive(Serialize, Deserialize)]
-struct ReadingMeaningGroup {
-    reading: Option<Vec<Reading>>,
-    meaning: Option<Vec<Meaning>>
+pub struct ReadingMeaningGroup {
+    pub readings: Option<Vec<Reading>>,
+    pub meanings: Option<Vec<Meaning>>
 }
 
 #[derive(Serialize, Deserialize)]
-struct Reading {
-    r_type: String,
-    reading: String
+pub struct Reading {
+    pub reading_type: String,
+    pub reading: String
 }
 
 #[derive(Serialize, Deserialize)]
-struct Meaning {
-    meaning: String,
-    m_lang: Option<String>
+pub struct Meaning {
+    pub meaning: String,
+    pub language_code: Option<String>
 }

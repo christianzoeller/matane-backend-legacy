@@ -1,4 +1,7 @@
 /target
 
+/assets
+.env
+
 # IDE-related files
 /.idea
