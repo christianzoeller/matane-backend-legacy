@@ -9,23 +9,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b1a46d1a171d865aa5f83f92695765caa047a9b4cbae2cbf37dbd613a793fd4c"
 
 [[package]]
-name = "matane-core"
-version = "0.1.0"
-
-[[package]]
-name = "matane-kanjidic"
+name = "matane"
 version = "0.1.0"
 dependencies = [
  "serde",
- "serde_json",
 ]
 
 [[package]]
 name = "matane-rs"
 version = "0.1.0"
 dependencies = [
- "matane-core",
- "matane-kanjidic",
+ "matane",
+ "serde_json",
 ]
 
 [[package]]

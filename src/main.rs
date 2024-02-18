@@ -1,12 +1,12 @@
-use matane_core::is_hiragana;
+use matane::hiragana;
 
 fn main() {
     let test = "こんにちは田中さん";
     for c in test.chars() {
-        if is_hiragana(c) {
+        if hiragana::is_hiragana(c) {
             println!("{c} is a Hiragana character")
         } else {
-            println!("{c} is not a Hiragana charater")
+            println!("{c} is not a Hiragana character")
         }
     }
 }
