@@ -1,8 +1,12 @@
 use std::{fs, io};
 use std::process::{Command, Output};
+use rocket::routes;
+use rocket_dyn_templates::Template;
 use matane::{hiragana, kanjidic};
+use matane_rs::controllers;
 
-fn main() {
+#[rocket::main]
+async fn main() {
     let test = "こんにちは田中さん";
     for c in test.chars() {
         if hiragana::is_hiragana(c) {
@@ -32,7 +36,9 @@ fn main() {
         }
     }
 
-    let kanji = &kanjidic.unwrap().kanji;
+    let kanjidic_box = Box::new(kanjidic.expect("Failed to get kanji data."));
+    let kanjidic_file = Box::leak(kanjidic_box);
+    let kanji = &kanjidic_file.kanji;
     println!("Number of kanji in kanji dictionary: {:?}", kanji.len());
 
     for i in 0..=10 {
@@ -40,6 +46,13 @@ fn main() {
         let index = i + 1;
         println!("Literal of kanji {index}: {:?}", k.literal);
     }
+
+    rocket::build()
+        .manage(kanji)
+        .mount("/", routes![controllers::kanji::get_by_id])
+        .attach(Template::fairing())
+        .launch()
+        .await.expect("Failed to await server start.");
 }
 
 fn create_kanjidic_json(xml_path: &str, json_path: &str) -> io::Result<Output> {
