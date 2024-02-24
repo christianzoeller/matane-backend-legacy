@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"encoding/xml"
 	"log"
+	"math/big"
 	"os"
 )
 
@@ -31,6 +32,26 @@ func main() {
 	}
 
 	log.Printf("Parsed %d characters from %s", len(k.Characters), in)
+
+	log.Print("Setting IDs for characters...")
+	characters := make([]kanjidic.Character, len(k.Characters))
+	for i, c := range k.Characters {
+		for _, cp := range c.CodePoints {
+			if cp.Type == "ucs" {
+				id := new(big.Int)
+				id, success := id.SetString(cp.Value, 16)
+				if success && id.IsInt64() {
+					intId := int(id.Int64())
+					c.Id = intId
+					characters[i] = c
+				}
+
+				break
+			}
+		}
+	}
+
+	k.Characters = characters
 
 	log.Printf("Writing to %s...", out)
 
