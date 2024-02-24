@@ -5,6 +5,10 @@
     <title>Kanji Detail</title>
 </head>
 <body>
-    <h1>{{ this.literal }}</h1>
+    <h1>{{ kanji.literal }}</h1>
+
+    {{#if (is_some_u8 kanji.misc.grade) }}
+        <p>Taught in grade {{ unwrap_u8 kanji.misc.grade }}.</p>
+    {{/if}}
 </body>
 </html>

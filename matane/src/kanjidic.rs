@@ -91,3 +91,48 @@ pub struct Meaning {
     pub meaning: String,
     pub language_code: Option<String>
 }
+
+pub mod util {
+    use crate::kanjidic::{Meaning, ReadingMeaningGroup};
+
+    impl ReadingMeaningGroup {
+        pub fn english_meanings(&self) -> Option<String> {
+            if self.meanings.is_none() { return None; }
+
+            let meanings = self.meanings.as_ref().unwrap();
+            let english_meanings= meanings.iter()
+                .filter(|m| m.language_code.is_none())
+                .map(|m| &*m.meaning)
+                .collect::<Vec<&str>>()
+                .join(", ");
+
+            return Some(english_meanings);
+        }
+
+        pub fn onyomi(&self) -> Option<String> {
+            if self.readings.is_none() { return None; }
+
+            let readings = self.readings.as_ref().unwrap();
+            let onyomi = readings.iter()
+                .filter(|r| r.reading_type == "ja_on")
+                .map(|r| &*r.reading)
+                .collect::<Vec<&str>>()
+                .join(", ");
+
+            return Some(onyomi);
+        }
+
+        pub fn kunyomi(&self) -> Option<String> {
+            if self.readings.is_none() { return None; }
+
+            let readings = self.readings.as_ref().unwrap();
+            let onyomi = readings.iter()
+                .filter(|r| r.reading_type == "ja_kun")
+                .map(|r| &*r.reading)
+                .collect::<Vec<&str>>()
+                .join(", ");
+
+            return Some(onyomi);
+        }
+    }
+}

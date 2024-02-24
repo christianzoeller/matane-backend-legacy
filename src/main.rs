@@ -1,9 +1,13 @@
 use std::{fs, io};
 use std::process::{Command, Output};
 use rocket::routes;
+use rocket_dyn_templates::handlebars::handlebars_helper;
 use rocket_dyn_templates::Template;
 use matane::{hiragana, kanjidic};
 use matane_rs::controllers;
+
+handlebars_helper!(is_some_u8: |optional: Option<u8>| optional.is_some());
+handlebars_helper!(unwrap_u8: |optional: Option<u8>| optional.unwrap());
 
 #[rocket::main]
 async fn main() {
@@ -50,7 +54,13 @@ async fn main() {
     rocket::build()
         .manage(kanji)
         .mount("/", routes![controllers::kanji::get_by_id])
-        .attach(Template::fairing())
+        .attach(Template::custom(|engines| {
+            engines.handlebars
+                .register_helper("is_some_u8", Box::new(is_some_u8));
+
+            engines.handlebars
+                .register_helper("unwrap_u8", Box::new(unwrap_u8));
+        }))
         .launch()
         .await.expect("Failed to await server start.");
 }
