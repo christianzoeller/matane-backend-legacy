@@ -1,5 +1,6 @@
 use std::{fs, io};
 use std::process::{Command, Output};
+use rocket::fs::FileServer;
 use rocket::routes;
 use rocket_dyn_templates::handlebars::handlebars_helper;
 use rocket_dyn_templates::Template;
@@ -54,6 +55,7 @@ async fn main() {
     rocket::build()
         .manage(kanji)
         .mount("/", routes![controllers::kanji::get_by_id])
+        .mount("/static", FileServer::from("public"))
         .attach(Template::custom(|engines| {
             engines.handlebars
                 .register_helper("is_some_string", Box::new(is_some_string));

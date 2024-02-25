@@ -1,0 +1,67 @@
+html {
+    font-size: 20px;
+}
+
+@media screen and (max-width: 600px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+h1 {
+    font-size: 6rem;
+    font-weight: lighter;
+    letter-spacing: -0.09735rem;
+}
+
+h2 {
+    font-size: 3.75rem;
+    font-weight: lighter;
+    letter-spacing: -0.03125rem;
+}
+
+h3 {
+    font-size: 3rem;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+h4 {
+    font-size: 2.125rem;
+    font-weight: normal;
+    letter-spacing: 0.015625rem;
+}
+
+h5 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+h6 {
+    font-size: 1.25rem;
+    font-weight: bolder;
+    letter-spacing: 0.009375rem;
+}
+
+/* Body Medium */
+p {
+    font-size: 0.875rem;
+    font-weight: normal;
+    letter-spacing: 0.015625rem;
+    line-height: 1.5rem;
+}
+
+span.bodyLarge {
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: 0.03125rem;
+    line-height: 1.25rem;
+}
+
+span.bodySmall {
+    font-size: 0.75rem;
+    font-weight: normal;
+    letter-spacing: 0.025rem;
+    line-height: 1rem;
+}

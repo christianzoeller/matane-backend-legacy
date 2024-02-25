@@ -2,27 +2,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/styleguide/theme.css">
+
     <title>Kanji Detail</title>
 </head>
 <body>
-    <h1>{{ kanji.literal }}</h1>
+
+<div class="letterboxed">
+
+    <div class="center_text">
+        <h1>{{ kanji.literal }}</h1>
+    </div>
 
     {{#each kanji.groups as |group|}}
-        {{#if (is_some_string group.meanings) }}
-            <p>{{ unwrap_string group.meanings }}</p>
-        {{/if}}
+        <section>
+            {{#if (is_some_string group.meanings) }}
+                <p>{{ unwrap_string group.meanings }}</p>
+            {{/if}}
 
-        {{#if (is_some_string group.kunyomi) }}
-            <p>Kunyomi: {{ unwrap_string group.kunyomi }}</p>
-        {{/if}}
+            {{#if (is_some_string group.kunyomi) }}
+                <p><span class="bodyLarge" style="font-weight: bold">Kunyomi:</span> {{ unwrap_string group.kunyomi }}</p>
+            {{/if}}
 
-        {{#if (is_some_string group.onyomi) }}
-            <p>Onyomi: {{ unwrap_string group.onyomi }}</p>
-        {{/if}}
+            {{#if (is_some_string group.onyomi) }}
+                <p><span class="bodyLarge" style="font-weight: bold">Onyomi:</span> {{ unwrap_string group.onyomi }}</p>
+            {{/if}}
+        </section>
     {{/each}}
 
     {{#if (is_some_string kanji.taught_in_grade) }}
         <p>{{ unwrap_string kanji.taught_in_grade }}</p>
     {{/if}}
+</div>
+
 </body>
 </html>
