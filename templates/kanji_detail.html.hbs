@@ -7,8 +7,22 @@
 <body>
     <h1>{{ kanji.literal }}</h1>
 
-    {{#if (is_some_u8 kanji.misc.grade) }}
-        <p>Taught in grade {{ unwrap_u8 kanji.misc.grade }}.</p>
+    {{#each kanji.groups as |group|}}
+        {{#if (is_some_string group.meanings) }}
+            <p>{{ unwrap_string group.meanings }}</p>
+        {{/if}}
+
+        {{#if (is_some_string group.kunyomi) }}
+            <p>Kunyomi: {{ unwrap_string group.kunyomi }}</p>
+        {{/if}}
+
+        {{#if (is_some_string group.onyomi) }}
+            <p>Onyomi: {{ unwrap_string group.onyomi }}</p>
+        {{/if}}
+    {{/each}}
+
+    {{#if (is_some_string kanji.taught_in_grade) }}
+        <p>{{ unwrap_string kanji.taught_in_grade }}</p>
     {{/if}}
 </body>
 </html>

@@ -93,7 +93,34 @@ pub struct Meaning {
 }
 
 pub mod util {
-    use crate::kanjidic::{Meaning, ReadingMeaningGroup};
+    use crate::kanjidic::{Misc, ReadingMeaningGroup};
+
+    impl Misc {
+        pub fn taught_in_grade(&self) -> Option<String> {
+            if self.grade.is_none() { return None; }
+
+            let grade = self.grade.unwrap();
+            let taught_in_grade = match grade {
+                1 => Some(String::from("Taught in grade 1.")),
+                2 => Some(String::from("Taught in grade 2.")),
+                3 => Some(String::from("Taught in grade 3.")),
+                4 => Some(String::from("Taught in grade 4.")),
+                5 => Some(String::from("Taught in grade 5.")),
+                6 => Some(String::from("Taught in grade 6.")),
+                8 => Some(String::from("Taught in junior high school.")),
+                _ => None
+            };
+
+            return taught_in_grade;
+        }
+
+        pub fn is_jinmeiyou(&self) -> bool {
+            if self.grade.is_none() { return false; }
+
+            let grade = self.grade.unwrap();
+            return grade == 9 || grade == 10;
+        }
+    }
 
     impl ReadingMeaningGroup {
         pub fn english_meanings(&self) -> Option<String> {

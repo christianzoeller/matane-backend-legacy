@@ -8,6 +8,7 @@ matane = { path = "matane" }
 
 dotenvy = "0.15"
 rocket = { version = "0.5.0-rc.2", features=["json"]}
+serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
 [dependencies.rocket_dyn_templates]

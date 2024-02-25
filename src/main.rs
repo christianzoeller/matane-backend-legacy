@@ -6,8 +6,8 @@ use rocket_dyn_templates::Template;
 use matane::{hiragana, kanjidic};
 use matane_rs::controllers;
 
-handlebars_helper!(is_some_u8: |optional: Option<u8>| optional.is_some());
-handlebars_helper!(unwrap_u8: |optional: Option<u8>| optional.unwrap());
+handlebars_helper!(is_some_string: |optional: Option<String>| optional.is_some());
+handlebars_helper!(unwrap_string: |optional: Option<String>| optional.unwrap());
 
 #[rocket::main]
 async fn main() {
@@ -56,10 +56,10 @@ async fn main() {
         .mount("/", routes![controllers::kanji::get_by_id])
         .attach(Template::custom(|engines| {
             engines.handlebars
-                .register_helper("is_some_u8", Box::new(is_some_u8));
+                .register_helper("is_some_string", Box::new(is_some_string));
 
             engines.handlebars
-                .register_helper("unwrap_u8", Box::new(unwrap_u8));
+                .register_helper("unwrap_string", Box::new(unwrap_string));
         }))
         .launch()
         .await.expect("Failed to await server start.");
