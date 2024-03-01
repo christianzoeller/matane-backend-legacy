@@ -1,11 +1,17 @@
 use matane_rs::{controllers, database};
 use rocket::fs::FileServer;
-use rocket::routes;
+use rocket::response::Redirect;
+use rocket::{get, routes};
 use rocket_dyn_templates::handlebars::handlebars_helper;
 use rocket_dyn_templates::Template;
 
 handlebars_helper!(is_some_string: |optional: Option<String>| optional.is_some());
 handlebars_helper!(unwrap_string: |optional: Option<String>| optional.unwrap());
+
+#[get("/")]
+fn index() -> Redirect {
+    Redirect::to("/kanji/default")
+}
 
 #[rocket::main]
 async fn main() {
@@ -16,7 +22,15 @@ async fn main() {
 
     rocket::build()
         .manage(kanji_dictionary)
-        .mount("/", routes![controllers::kanji::get_by_id])
+        .mount("/", routes![index])
+        .mount(
+            "/kanji/",
+            routes![
+                controllers::kanji::get_by_id,
+                controllers::kanji::get_most_common,
+                controllers::kanji::list_default,
+            ],
+        )
         .mount("/static", FileServer::from("public"))
         .attach(Template::custom(|engines| {
             engines

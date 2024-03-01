@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/styleguide/theme.css">
+
+    <title>{{ list.name }}</title>
+</head>
+<body>
+
+<div class="letterboxed">
+
+    <div class="center_text">
+        <h1>{{ list.name }}</h1>
+    </div>
+
+    <p><span class="bodyLarge">{{ list.description }}</span></p>
+
+    <ol start="{{ list.first_index }}">
+        {{#each list.kanji as |kanji|}}
+        <li>
+            <h3>{{ kanji.literal }}</h3>
+            <a href="/kanji/id/{{ kanji.id }}">See more</a>
+        </li>
+        {{/each}}
+    </ol>
+
+</div>
+
+</body>
+</html>

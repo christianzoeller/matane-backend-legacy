@@ -1,5 +1,16 @@
-use matane::kanjidic;
+use matane::{dictionary::kanji::KanjiOverview, kanjidic};
 use rocket::serde::{Deserialize, Serialize};
+
+use super::common::Pagination;
+
+#[derive(Serialize, Deserialize)]
+pub struct KanjiListModel {
+    pub name: String,
+    pub description: String,
+    pub pagination: Pagination,
+    pub first_index: u32,
+    pub kanji: Vec<KanjiOverview>,
+}
 
 #[derive(Serialize, Deserialize)]
 pub struct KanjiDetailModel {
@@ -27,7 +38,7 @@ impl KanjiDetailModel {
 
         Self {
             literal: kanji.literal.clone(),
-            groups: groups,
+            groups,
             taught_in_grade: kanji.misc.taught_in_grade(),
         }
     }

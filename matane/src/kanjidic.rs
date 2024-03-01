@@ -93,7 +93,75 @@ pub struct Meaning {
 }
 
 pub mod util {
-    use crate::kanjidic::{Misc, ReadingMeaningGroup};
+    use crate::kanjidic::{Kanji, Misc, ReadingMeaningGroup};
+
+    impl Kanji {
+        /// Returns the English meanings of the kanji as a comma-separated
+        /// string. If the kanji has no English meanings, returns None.
+        pub fn english_meanings(&self) -> Option<String> {
+            if self.reading_meaning.is_none() {
+                return None;
+            }
+
+            let reading_meaning = self.reading_meaning.as_ref().unwrap();
+            if reading_meaning.groups.is_none() {
+                return None;
+            }
+
+            let groups = reading_meaning.groups.as_ref().unwrap();
+            let english_meanings = groups
+                .iter()
+                .filter_map(|g| g.english_meanings())
+                .collect::<Vec<String>>()
+                .join(", ");
+
+            Some(english_meanings)
+        }
+
+        /// Returns the onyomi readings of the kanji as a comma-separated
+        /// string. If the kanji has no onyomi readings, returns None.
+        pub fn onyomi(&self) -> Option<String> {
+            if self.reading_meaning.is_none() {
+                return None;
+            }
+
+            let reading_meaning = self.reading_meaning.as_ref().unwrap();
+            if reading_meaning.groups.is_none() {
+                return None;
+            }
+
+            let groups = reading_meaning.groups.as_ref().unwrap();
+            let onyomi = groups
+                .iter()
+                .filter_map(|g| g.onyomi())
+                .collect::<Vec<String>>()
+                .join(", ");
+
+            Some(onyomi)
+        }
+
+        /// Returns the kunyomi readings of the kanji as a comma-separated
+        /// string. If the kanji has no kunyomi readings, returns None.
+        pub fn kunyomi(&self) -> Option<String> {
+            if self.reading_meaning.is_none() {
+                return None;
+            }
+
+            let reading_meaning = self.reading_meaning.as_ref().unwrap();
+            if reading_meaning.groups.is_none() {
+                return None;
+            }
+
+            let groups = reading_meaning.groups.as_ref().unwrap();
+            let kunyomi = groups
+                .iter()
+                .filter_map(|g| g.kunyomi())
+                .collect::<Vec<String>>()
+                .join(", ");
+
+            Some(kunyomi)
+        }
+    }
 
     impl Misc {
         pub fn taught_in_grade(&self) -> Option<String> {
@@ -113,7 +181,7 @@ pub mod util {
                 _ => None,
             };
 
-            return taught_in_grade;
+            taught_in_grade
         }
 
         pub fn is_jinmeiyou(&self) -> bool {
@@ -122,11 +190,13 @@ pub mod util {
             }
 
             let grade = self.grade.unwrap();
-            return grade == 9 || grade == 10;
+            grade == 9 || grade == 10
         }
     }
 
     impl ReadingMeaningGroup {
+        /// Returns the English meanings of this group as a comma-separated
+        /// string. If the group has no English meanings, returns None.
         pub fn english_meanings(&self) -> Option<String> {
             if self.meanings.is_none() {
                 return None;
@@ -140,9 +210,11 @@ pub mod util {
                 .collect::<Vec<&str>>()
                 .join(", ");
 
-            return Some(english_meanings);
+            Some(english_meanings)
         }
 
+        /// Returns the onyomi readings of this group as a comma-separated
+        /// string. If the group has no onyomi readings, returns None.
         pub fn onyomi(&self) -> Option<String> {
             if self.readings.is_none() {
                 return None;
@@ -156,23 +228,25 @@ pub mod util {
                 .collect::<Vec<&str>>()
                 .join(", ");
 
-            return Some(onyomi);
+            Some(onyomi)
         }
 
+        /// Returns the kunyomi readings of this group as a comma-separated
+        /// string. If the group has no kunyomi readings, returns None.
         pub fn kunyomi(&self) -> Option<String> {
             if self.readings.is_none() {
                 return None;
             }
 
             let readings = self.readings.as_ref().unwrap();
-            let onyomi = readings
+            let kunyomi = readings
                 .iter()
                 .filter(|r| r.reading_type == "ja_kun")
                 .map(|r| &*r.reading)
                 .collect::<Vec<&str>>()
                 .join(", ");
 
-            return Some(onyomi);
+            Some(kunyomi)
         }
     }
 }
