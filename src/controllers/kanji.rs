@@ -1,7 +1,7 @@
 use crate::{
     database::kanji::KanjiDictionaryPtr,
     models::{
-        common::Pagination,
+        common::{DefaultContext, Pagination},
         kanji::{KanjiDetailModel, KanjiListModel},
     },
 };
@@ -14,8 +14,11 @@ pub fn get_by_id(id: u32, kanji_dictionary: &State<KanjiDictionaryPtr>) -> Templ
     let k = kanji_dictionary.get_by_id(id);
 
     if let Some(k) = k {
-        let context = KanjiDetailModel::new(k);
-        Template::render("kanji_detail", context! {kanji: &context})
+        let context = DefaultContext {
+            page_title: format!("Kanji {:?}", k.literal),
+            model: KanjiDetailModel::new(k),
+        };
+        Template::render("kanji_detail", context! {context: &context})
     } else {
         Template::render("error/404", context! {})
     }
@@ -59,7 +62,7 @@ pub fn get_most_common(
         None
     };
 
-    let context = KanjiListModel {
+    let model = KanjiListModel {
         name: "Most commonly used Kanji".to_owned(),
         description: MOST_FREQUENT_DESCRIPTION.to_owned(),
         pagination: Pagination {
@@ -72,7 +75,13 @@ pub fn get_most_common(
         next_page,
         kanji: kanji_list,
     };
-    Template::render("kanji_list", context! {list: &context})
+
+    let context = DefaultContext {
+        page_title: "Most commonly used Kanji".to_owned(),
+        model,
+    };
+
+    Template::render("kanji_list", context! {context: &context})
 }
 
 const MOST_FREQUENT_DESCRIPTION: &str = "These are the most commonly used Kanji. The order follows the ranking \
