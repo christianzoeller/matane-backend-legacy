@@ -13,19 +13,46 @@
 <div class="letterboxed">
 
     <div class="center_text">
-        <h1>{{ list.name }}</h1>
+        <h3>{{ list.name }}</h1>
     </div>
 
     <p><span class="bodyLarge">{{ list.description }}</span></p>
 
-    <ol start="{{ list.first_index }}">
+    <div style="display: flex; flex-direction: row; justify-content: space-between">
+        {{#if (is_some_string list.previous_page) }}
+        <p><a href="{{ unwrap_string list.previous_page }}">Previous</a></p>
+        {{else}}
+        <div></div>
+        {{/if}}
+
+        {{#if (is_some_string list.next_page) }}
+        <p><a href="{{ unwrap_string list.next_page }}">Next</a></p>
+        {{else}}
+        <div></div>
+        {{/if}}
+    </div>
+
+    <ul>
         {{#each list.kanji as |kanji|}}
         <li>
-            <h3>{{ kanji.literal }}</h3>
-            <a href="/kanji/id/{{ kanji.id }}">See more</a>
+            <h5>{{ kanji.literal }}</h3>
+
+            {{#if (is_some_string kanji.meanings) }}
+            <p><span class="bodyLarge">{{ unwrap_string kanji.meanings }}</span></p>
+            {{/if}}
+
+            {{#if (is_some_string kanji.kunyomi) }}
+            <p><span style="font-weight: bold">Kunyomi:</span> {{ unwrap_string kanji.kunyomi }}</p>
+            {{/if}}
+
+            {{#if (is_some_string kanji.onyomi) }}
+            <p><span style="font-weight: bold">Onyomi:</span> {{ unwrap_string kanji.onyomi }}</p>
+            {{/if}}
+
+            <p><a href="/kanji/id/{{ kanji.id }}">See more</a></p>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
 </div>
 

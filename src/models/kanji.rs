@@ -8,7 +8,8 @@ pub struct KanjiListModel {
     pub name: String,
     pub description: String,
     pub pagination: Pagination,
-    pub first_index: u32,
+    pub previous_page: Option<String>,
+    pub next_page: Option<String>,
     pub kanji: Vec<KanjiOverview>,
 }
 
