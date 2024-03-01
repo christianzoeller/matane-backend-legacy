@@ -1,11 +1,11 @@
-use rocket::serde::{Deserialize, Serialize};
 use matane::kanjidic;
+use rocket::serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
 pub struct KanjiDetailModel {
     pub literal: String,
     pub groups: Vec<ReadingMeaningGroupModel>,
-    pub taught_in_grade: Option<String>
+    pub taught_in_grade: Option<String>,
 }
 
 impl KanjiDetailModel {
@@ -14,7 +14,8 @@ impl KanjiDetailModel {
             let reading_meaning = kanji.reading_meaning.as_ref().unwrap();
             if reading_meaning.groups.is_some() {
                 let rm_groups = reading_meaning.groups.as_ref().unwrap();
-                rm_groups.iter()
+                rm_groups
+                    .iter()
                     .map(|g| ReadingMeaningGroupModel::new(g))
                     .collect()
             } else {
@@ -27,7 +28,7 @@ impl KanjiDetailModel {
         Self {
             literal: kanji.literal.clone(),
             groups: groups,
-            taught_in_grade: kanji.misc.taught_in_grade()
+            taught_in_grade: kanji.misc.taught_in_grade(),
         }
     }
 }
@@ -36,7 +37,7 @@ impl KanjiDetailModel {
 pub struct ReadingMeaningGroupModel {
     pub meanings: Option<String>,
     pub onyomi: Option<String>,
-    pub kunyomi: Option<String>
+    pub kunyomi: Option<String>,
 }
 
 impl ReadingMeaningGroupModel {
@@ -44,7 +45,7 @@ impl ReadingMeaningGroupModel {
         Self {
             meanings: group.english_meanings(),
             onyomi: group.onyomi(),
-            kunyomi: group.kunyomi()
+            kunyomi: group.kunyomi(),
         }
     }
 }

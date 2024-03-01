@@ -1,11 +1,11 @@
-use std::{fs, io};
-use std::process::{Command, Output};
+use matane::{hiragana, kanjidic};
+use matane_rs::controllers;
 use rocket::fs::FileServer;
 use rocket::routes;
 use rocket_dyn_templates::handlebars::handlebars_helper;
 use rocket_dyn_templates::Template;
-use matane::{hiragana, kanjidic};
-use matane_rs::controllers;
+use std::process::{Command, Output};
+use std::{fs, io};
 
 handlebars_helper!(is_some_string: |optional: Option<String>| optional.is_some());
 handlebars_helper!(unwrap_string: |optional: Option<String>| optional.unwrap());
@@ -32,7 +32,7 @@ async fn main() {
 
         match create_kanjidic_json(&xml_path, &json_path) {
             Ok(output) => print!("{:?}", output.stdout),
-            Err(_) => panic!()
+            Err(_) => panic!(),
         }
 
         kanjidic = parse_kanjidic_json(&json_path);
@@ -57,21 +57,24 @@ async fn main() {
         .mount("/", routes![controllers::kanji::get_by_id])
         .mount("/static", FileServer::from("public"))
         .attach(Template::custom(|engines| {
-            engines.handlebars
+            engines
+                .handlebars
                 .register_helper("is_some_string", Box::new(is_some_string));
 
-            engines.handlebars
+            engines
+                .handlebars
                 .register_helper("unwrap_string", Box::new(unwrap_string));
         }))
         .launch()
-        .await.expect("Failed to await server start.");
+        .await
+        .expect("Failed to await server start.");
 }
 
 fn create_kanjidic_json(xml_path: &str, json_path: &str) -> io::Result<Output> {
-    return Command::new("./tools/dictionary-importer/bin/dictionary-importer")
+    Command::new("./tools/dictionary-importer/bin/dictionary-importer")
         .arg(xml_path)
         .arg(json_path)
-        .output();
+        .output()
 }
 
 fn parse_kanjidic_json(path: &str) -> Option<kanjidic::File> {
@@ -91,5 +94,5 @@ fn parse_kanjidic_json(path: &str) -> Option<kanjidic::File> {
         }
     };
 
-    return Some(file);
+    Some(file)
 }

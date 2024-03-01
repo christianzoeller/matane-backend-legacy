@@ -20,14 +20,14 @@ const NON_STANDARD_CHARACTERS: [char; 15] = [
 ];
 
 pub fn is_hiragana(c: char) -> bool {
-    return match c {
-        LOWER_LIMIT ..= UPPER_LIMIT => true,
+    match c {
+        LOWER_LIMIT..=UPPER_LIMIT => true,
         _ => false,
     }
 }
 
 pub fn is_standard_hiragana(c: char) -> bool {
-    return is_hiragana(c) && !NON_STANDARD_CHARACTERS.contains(&c)
+    is_hiragana(c) && !NON_STANDARD_CHARACTERS.contains(&c)
 }
 
 #[cfg(test)]
