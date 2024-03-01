@@ -1,5 +1,4 @@
 use matane_rs::{controllers, database};
-use rocket::fs::FileServer;
 use rocket::response::Redirect;
 use rocket::{get, routes};
 use rocket_dyn_templates::handlebars::handlebars_helper;
@@ -31,7 +30,6 @@ async fn main() {
                 controllers::kanji::list_default,
             ],
         )
-        .mount("/static", FileServer::from("public"))
         .attach(Template::custom(|engines| {
             engines
                 .handlebars

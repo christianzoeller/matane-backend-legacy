@@ -76,8 +76,4 @@ pub fn get_most_common(
 }
 
 const MOST_FREQUENT_DESCRIPTION: &str = "These are the most commonly used Kanji. The order follows the ranking \
-    given by the <a href=\"https://www.edrdg.org/wiki/index.php/KANJIDIC_Project\">KANJIDIC project</a>. \
-    According to the maintainers of the project: The data is based on an analysis of word frequencies in \
-    the Mainichi Shimbun over 4 years by Alexandre Girardi. Note: (a) these frequencies are biased towards \
-    words and kanji used in newspaper articles, and (b) the relative frequencies for the last few hundred kanji \
-    so graded is quite imprecise.";
+    given by the <a href=\"https://www.edrdg.org/wiki/index.php/KANJIDIC_Project\">KANJIDIC project</a>.";
