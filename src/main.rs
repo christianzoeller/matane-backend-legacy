@@ -19,8 +19,14 @@ async fn main() {
         Err(_) => panic!("Failed to create kanji dictionary."),
     };
 
+    let japanese_dictionary = match database::vocabulary::new_japanese_dictionary() {
+        Ok(dictionary) => dictionary,
+        Err(_) => panic!("Failed to create japanese dictionary."),
+    };
+
     rocket::build()
         .manage(kanji_dictionary)
+        .manage(japanese_dictionary)
         .mount("/", routes![index])
         .mount(
             "/kanji/",

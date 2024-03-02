@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"dictionary-importer/jmdict"
 	"dictionary-importer/kanjidic"
 	"encoding/json"
 	"encoding/xml"
@@ -11,12 +13,20 @@ import (
 
 func main() {
 	args := os.Args[1:]
-	if len(args) != 2 {
-		log.Fatal("Usage: dictionary-importer <input file> <output file>")
+	if len(args) != 3 {
+		log.Fatal("Usage: dictionary-importer <mode> <input file> <output file>")
 	}
 
-	in := args[0]
-	out := args[1]
+	mode := args[0]
+	isKanjidic := false
+	if mode == "kanjidic" {
+		isKanjidic = true
+	} else if mode != "jmdict" {
+		log.Fatal("Invalid mode: Only 'kanjidic' and 'jmdict' are supported.")
+	}
+
+	in := args[1]
+	out := args[2]
 
 	log.Printf("Parsing %s...", in)
 
@@ -25,8 +35,25 @@ func main() {
 		log.Fatal(err)
 	}
 
+	var output []byte
+	if isKanjidic {
+		output = parseKanjidic(data, in, out)
+	} else {
+		output = parseJmdict(data, in, out)
+	}
+
+	// Write to publicly readable but not editable JSON file
+	err = os.WriteFile(out, output, 0644)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Printf("Successfully wrote to %s", out)
+}
+
+func parseKanjidic(data []byte, in string, out string) []byte {
 	var k kanjidic.File
-	err = xml.Unmarshal(data, &k)
+	err := xml.Unmarshal(data, &k)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -55,16 +82,32 @@ func main() {
 
 	log.Printf("Writing to %s...", out)
 
-	bytes, err := json.Marshal(k)
+	output, err := json.Marshal(k)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	// Write to publicly readable but not editable JSON file
-	err = os.WriteFile(out, bytes, 0644)
+	return output
+}
+
+func parseJmdict(data []byte, in string, out string) []byte {
+	decoder := xml.NewDecoder(bytes.NewBuffer(data))
+	decoder.Entity = jmdict.EntityReferences
+
+	var j jmdict.File
+	err := decoder.Decode(&j)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	log.Printf("Successfully wrote to %s", out)
+	log.Printf("Parsed %d entries from %s", len(j.Entries), in)
+
+	log.Printf("Writing to %s...", out)
+
+	output, err := json.Marshal(j)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return output
 }

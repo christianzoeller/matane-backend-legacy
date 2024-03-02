@@ -49,7 +49,12 @@ impl<'a> TransientKanjiDictionary<'a> {
         if kanjidic.is_none() {
             println!("Converting KANJIDIC from XML to JSON...");
 
-            let xml_path = dotenvy::var("KANJIDIC_XML_PATH").unwrap();
+            let xml_path = match dotenvy::var("KANJIDIC_XML_PATH") {
+                Ok(p) => p,
+                Err(_) => {
+                    return Err(TransientKanjiDictionaryError::FailedToReadEnvironmentVariables)
+                }
+            };
 
             match create_kanjidic_json(&xml_path, &json_path) {
                 Ok(output) => print!("{:?}", output.stdout),
@@ -103,6 +108,7 @@ impl<'a> KanjiDictionary for TransientKanjiDictionary<'a> {
 
 fn create_kanjidic_json(xml_path: &str, json_path: &str) -> io::Result<Output> {
     Command::new("./tools/dictionary-importer/bin/dictionary-importer")
+        .arg("kanjidic")
         .arg(xml_path)
         .arg(json_path)
         .output()

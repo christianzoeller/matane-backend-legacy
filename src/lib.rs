@@ -4,6 +4,7 @@ pub mod controllers {
 
 pub mod database {
     pub mod kanji;
+    pub mod vocabulary;
 }
 
 pub mod models {
