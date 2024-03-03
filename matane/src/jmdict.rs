@@ -57,3 +57,133 @@ pub struct Gloss {
     pub language: Option<String>,
     pub word: String,
 }
+
+pub mod util {
+    use crate::dictionary::vocabulary::{MeaningGroup, WordReadingsGroup};
+
+    use super::{Entry, Sense};
+
+    impl Entry {
+        pub fn main_word(&self) -> Option<String> {
+            match self.kanji_elements.as_ref() {
+                Some(e) => match e.get(0) {
+                    Some(k) => Some(k.kanji.clone()),
+                    None => self.first_reading(),
+                },
+                None => self.first_reading(),
+            }
+        }
+
+        fn first_reading(&self) -> Option<String> {
+            self.reading_elements.get(0).map(|r| r.reading.clone())
+        }
+
+        pub fn unrestricted_readings(&self) -> Vec<&str> {
+            self.reading_elements
+                .iter()
+                .filter(|r| r.restricted_to.is_none())
+                .map(|r| r.reading.as_str())
+                .collect()
+        }
+
+        pub fn is_kana_only(&self) -> bool {
+            match self.kanji_elements.as_ref() {
+                Some(e) => e.is_empty(),
+                None => true,
+            }
+        }
+
+        pub fn meaning_groups(&self) -> Vec<MeaningGroup> {
+            self.senses
+                .iter()
+                .filter_map(|s| MeaningGroup::new(s))
+                .collect()
+        }
+
+        pub fn word_readings_groups(&self) -> Vec<WordReadingsGroup> {
+            if self.is_kana_only() {
+                self.reading_elements
+                    .iter()
+                    .map(|r| WordReadingsGroup {
+                        word: r.reading.clone(),
+                        readings: None,
+                    })
+                    .collect()
+            } else {
+                self.kanji_elements
+                    .as_ref()
+                    .unwrap()
+                    .iter()
+                    .map(|k| WordReadingsGroup {
+                        word: k.kanji.clone(),
+                        readings: Some(
+                            self.reading_elements
+                                .iter()
+                                .filter(|r| {
+                                    r.restricted_to.is_none()
+                                        || r.restricted_to.as_ref().unwrap().contains(&k.kanji)
+                                })
+                                .map(|r| &*r.reading)
+                                .collect::<Vec<&str>>()
+                                .join(", "),
+                        ),
+                    })
+                    .collect()
+            }
+        }
+    }
+
+    impl Sense {
+        pub fn has_english_meanings(&self) -> bool {
+            self.glosses
+                .as_ref()
+                .map_or(false, |g| g.iter().any(|g| g.language.is_none()))
+        }
+
+        pub fn english_meanings(&self) -> Option<String> {
+            if !self.has_english_meanings() {
+                return None;
+            }
+
+            match self.glosses.as_ref() {
+                Some(g) => Some(
+                    g.iter()
+                        .filter_map(|g| match g.language.as_ref() {
+                            Some(_) => None,
+                            None => Some(&*g.word),
+                        })
+                        .collect::<Vec<&str>>()
+                        .join(", "),
+                ),
+                None => None,
+            }
+        }
+
+        pub fn restricted_to(&self) -> Option<String> {
+            let mut restricted = Vec::new();
+            match self.restricted_to_kanji.as_ref() {
+                Some(restricted_to_kanji) => {
+                    for r in restricted_to_kanji {
+                        restricted.push(r.clone());
+                    }
+                }
+                None => {}
+            };
+
+            match self.restricted_to_readings.as_ref() {
+                Some(restricted_to_readings) => {
+                    for r in restricted_to_readings {
+                        restricted.push(r.clone());
+                    }
+                }
+                None => {}
+            };
+
+            if restricted.is_empty() {
+                None
+            } else {
+                Some(restricted.join(", "))
+            }
+        }
+    }
+}

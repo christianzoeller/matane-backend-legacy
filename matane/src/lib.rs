@@ -4,4 +4,5 @@ pub mod kanjidic;
 
 pub mod dictionary {
     pub mod kanji;
+    pub mod vocabulary;
 }

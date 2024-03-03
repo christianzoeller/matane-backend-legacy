@@ -3,8 +3,40 @@
 <div class="container-lg mt-4">
 
     <div class="text-center">
-        <h1 class="display-1">{{ context.model.id }}</h1>
+        <h1 class="display-1">{{ context.model.main_word }}</h1>
     </div>
+
+    {{#if (is_some_string context.model.unrestricted_readings) }}
+    <h2 class="my-5">{{ unwrap_string context.model.unrestricted_readings }}</h2>
+    {{/if}}
+
+    <ol class="my-4">
+        {{#each context.model.meaning_groups as |group|}}
+        <li>
+            <p class="lead">{{ group.meanings }}</p>
+
+            {{#if (is_some_string group.restricted_to) }}
+            <p><style="font-weight: bold">Restriced to:</span> {{ unwrap_string group.restricted_to }}</p>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ol>
+
+    {{#if context.model.has_variants }}
+    <h2 class="my-5">Variants</h2>
+
+    <ol class="my-4">
+        {{#each context.model.word_readings_groups as |group|}}
+        <li>
+            <p class="lead">{{ group.word }}</p>
+
+            {{#if (is_some_string group.readings) }}
+            <p>{{ unwrap_string group.readings }}</p>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ol>
+    {{/if}}
 </div>
 
 {{/inline}}
