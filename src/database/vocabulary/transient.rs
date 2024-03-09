@@ -104,7 +104,10 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
                     }
                 }
 
-                score
+                let lang_factor = 1.0 + self.entry.number_of_languages() as f32 * 0.1;
+                let prio_factor = 1.0 + self.entry.priorities().len() as f32 * 0.25;
+
+                score * lang_factor * prio_factor
             }
         }
 
@@ -166,6 +169,44 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
                 }
             }
         } else {
+            for entry in self.entries.iter() {
+                let mut search_result: Option<SearchResult> = None;
+                for (i, sense) in entry.senses.iter().enumerate() {
+                    match sense.glosses.as_ref() {
+                        Some(glosses) => {
+                            for (j, gloss) in glosses.iter().enumerate() {
+                                if gloss.language.is_some() {
+                                    continue;
+                                }
+
+                                let contains = gloss.word.contains(query);
+                                if !contains {
+                                    continue;
+                                }
+
+                                let position = (i + 1) * (j + 1);
+                                if search_result.is_none() {
+                                    search_result = Some(SearchResult {
+                                        entry,
+                                        matches: vec![(position, gloss.word == query)],
+                                    });
+                                } else {
+                                    search_result
+                                        .as_mut()
+                                        .unwrap()
+                                        .matches
+                                        .push((position, gloss.word == query));
+                                }
+                            }
+                        }
+                        None => {}
+                    }
+                }
+
+                if search_result.is_some() {
+                    search_results.push(search_result.unwrap());
+                }
+            }
         }
 
         if search_results.is_empty() {
@@ -174,8 +215,14 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
             search_results.sort_by(|a, b| b.score().total_cmp(&a.score()));
 
             let mut results: Vec<&jmdict::Entry> = Vec::new();
+            let mut counter = 0;
             for result in search_results.iter() {
+                if counter >= 30 {
+                    break;
+                }
+
                 results.push(result.entry);
+                counter += 1;
             }
 
             Some(results)

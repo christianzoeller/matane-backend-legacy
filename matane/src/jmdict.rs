@@ -93,6 +93,31 @@ pub mod util {
             }
         }
 
+        pub fn priorities(&self) -> Vec<&String> {
+            let mut priorities = match self.kanji_elements.as_ref() {
+                Some(elements) => elements
+                    .iter()
+                    .filter_map(|e| e.priorities.as_ref())
+                    .flatten()
+                    .collect(),
+                None => Vec::new(),
+            };
+
+            let mut reading_priorities = self
+                .reading_elements
+                .iter()
+                .filter_map(|r| r.priorities.as_ref())
+                .flatten()
+                .collect();
+
+            priorities.append(&mut reading_priorities);
+
+            priorities.sort_unstable();
+            priorities.dedup();
+
+            priorities
+        }
+
         pub fn english_meanings(&self) -> Option<String> {
             let meanings = self
                 .senses
@@ -155,6 +180,24 @@ pub mod util {
                     })
                     .collect()
             }
+        }
+
+        pub fn number_of_languages(&self) -> usize {
+            let mut languages = self
+                .senses
+                .iter()
+                .filter_map(|s| s.glosses.as_ref())
+                .flat_map(|g| g.iter())
+                .map(|g| match g.language.as_ref() {
+                    Some(l) => l,
+                    None => "eng",
+                })
+                .collect::<Vec<&str>>();
+
+            languages.sort_unstable();
+            languages.dedup();
+
+            languages.len()
         }
     }
 
