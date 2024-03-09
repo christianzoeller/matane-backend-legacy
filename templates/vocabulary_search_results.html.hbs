@@ -1,0 +1,29 @@
+{{#*inline "page"}}
+
+<div class="container-lg mt-4">
+
+    <h1>Search results for "{{ context.model.query }}"</h1>
+
+    <div class="list-group mt-4">
+        {{#each context.model.results as |entry|}}
+        <a href="/vocabulary/id/{{ entry.id }}" class="list-group-item">
+            <div class="row pt-2 align-items-center h-100">
+                <div class="col-auto px-4 align-items-center">
+                    <h2>{{ entry.word }}</h2>
+                </div>
+
+                <div class="col-auto">
+                    <p><span class="bodyLarge">{{ entry.meanings }}</span></p>
+
+                    {{#if (is_some_string entry.readings) }}
+                    <p><span style="font-weight: bold">Readings:</span> {{ unwrap_string entry.readings }}</p>
+                    {{/if}}
+                </div>
+            </div>
+        </a>
+        {{/each}}
+    </div>
+</div>
+
+{{/inline}}
+{{> layouts/default_layout}}

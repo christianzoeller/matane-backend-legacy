@@ -36,7 +36,13 @@ async fn main() {
                 controllers::kanji::list_default,
             ],
         )
-        .mount("/vocabulary/", routes![controllers::vocabulary::get_by_id,])
+        .mount(
+            "/vocabulary/",
+            routes![
+                controllers::vocabulary::get_by_id,
+                controllers::vocabulary::search,
+            ],
+        )
         .attach(Template::custom(|engines| {
             engines
                 .handlebars

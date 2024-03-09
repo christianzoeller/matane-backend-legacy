@@ -1,5 +1,16 @@
 <nav class="navbar bg-primary-subtle">
-  <div class="container-fluid">
-    <a class="navbar-brand ms-4" href="/">Matane</a>
+    <div class="container-lg">
+        <a class="navbar-brand" href="/">Matane</a>
+
+        <form class="d-flex" role="search" action="{{ context.search_endpoint }}">
+            <input
+                class="form-control me-2"
+                type="search"
+                id="search_bar"
+                name="query"
+                placeholder="Search"
+                aria-label="Search"/>
+            <button class="btn btn-secondary" type="submit">Search</button>
+        </form>
   </div>
 </nav>

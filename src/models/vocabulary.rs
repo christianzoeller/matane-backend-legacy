@@ -1,4 +1,4 @@
-use matane::dictionary::vocabulary::{MeaningGroup, WordReadingsGroup};
+use matane::dictionary::vocabulary::{MeaningGroup, VocabularyOverview, WordReadingsGroup};
 use rocket::serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
@@ -8,4 +8,15 @@ pub struct VocabularyDetailModel {
     pub meaning_groups: Vec<MeaningGroup>,
     pub has_variants: bool,
     pub word_readings_groups: Vec<WordReadingsGroup>,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct VocabularySearchEmptyModel {
+    pub query: String,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct VocabularySearchResultsModel {
+    pub query: String,
+    pub results: Vec<VocabularyOverview>,
 }

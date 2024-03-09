@@ -16,6 +16,7 @@ pub fn get_by_id(id: u32, kanji_dictionary: &State<KanjiDictionaryPtr>) -> Templ
     if let Some(k) = k {
         let context = DefaultContext {
             page_title: format!("Kanji {:?}", k.literal),
+            search_endpoint: "../../vocabulary/search".to_owned(),
             model: KanjiDetailModel::new(k),
         };
         Template::render("kanji_detail", context! {context: &context})
@@ -78,6 +79,7 @@ pub fn get_most_common(
 
     let context = DefaultContext {
         page_title: "Most commonly used Kanji".to_owned(),
+        search_endpoint: "../vocabulary/search".to_owned(),
         model,
     };
 

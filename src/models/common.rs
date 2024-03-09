@@ -3,6 +3,7 @@ use rocket::serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize)]
 pub struct DefaultContext<T> {
     pub page_title: String,
+    pub search_endpoint: String,
     pub model: T,
 }
 
