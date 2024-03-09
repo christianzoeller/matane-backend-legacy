@@ -38,6 +38,8 @@ pub enum KanjiOverviewError {
     ReadingsMissing,
 }
 
+type Result<T> = std::result::Result<T, KanjiOverviewError>;
+
 impl fmt::Display for KanjiOverviewError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match *self {
@@ -52,7 +54,7 @@ impl fmt::Display for KanjiOverviewError {
 }
 
 impl KanjiOverview {
-    pub fn new(kanji: &kanjidic::Kanji) -> Result<Self, KanjiOverviewError> {
+    pub fn new(kanji: &kanjidic::Kanji) -> Result<Self> {
         let meanings = kanji.english_meanings();
         if meanings.is_none() {
             return Err(KanjiOverviewError::MeaningsMissing);

@@ -5,6 +5,7 @@ mod transient;
 
 pub trait JapaneseDictionary {
     fn get_by_id(&self, id: u32) -> Option<&jmdict::Entry>;
+    fn search(&self, query: &str) -> Option<Vec<&jmdict::Entry>>;
 }
 
 pub type JapaneseDictionaryPtr = Box<dyn JapaneseDictionary + Send + Sync>;

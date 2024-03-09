@@ -85,6 +85,102 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
             None => None,
         }
     }
+
+    fn search(&self, query: &str) -> Option<Vec<&jmdict::Entry>> {
+        struct SearchResult<'a> {
+            entry: &'a jmdict::Entry,
+            matches: Vec<(usize, bool)>,
+        }
+
+        impl<'a> SearchResult<'a> {
+            fn score(&self) -> f32 {
+                let mut score = 0.0;
+                for (position, is_exact) in self.matches.iter() {
+                    let pos_factor = 1.0 / *position as f32;
+                    if *is_exact {
+                        score += 3.0 * pos_factor;
+                    } else {
+                        score += 1.0 * pos_factor;
+                    }
+                }
+
+                score
+            }
+        }
+
+        let mut search_results: Vec<SearchResult> = Vec::new();
+
+        let is_japanese = !query.chars().any(|c| c.is_ascii());
+        if is_japanese {
+            for entry in self.entries.iter() {
+                let mut search_result: Option<SearchResult> = None;
+                match entry.kanji_elements.as_ref() {
+                    Some(elements) => {
+                        for (i, element) in elements.iter().enumerate() {
+                            let contains = element.kanji.contains(query);
+                            if !contains {
+                                continue;
+                            }
+
+                            if search_result.is_none() {
+                                search_result = Some(SearchResult {
+                                    entry,
+                                    matches: vec![(i + 1, element.kanji == query)],
+                                });
+                            } else {
+                                search_result
+                                    .as_mut()
+                                    .unwrap()
+                                    .matches
+                                    .push((i + 1, element.kanji == query));
+                            }
+                        }
+                    }
+                    None => {}
+                }
+
+                if search_result.is_none() {
+                    for (i, element) in entry.reading_elements.iter().enumerate() {
+                        let contains = element.reading.contains(query);
+                        if !contains {
+                            continue;
+                        }
+
+                        if search_result.is_none() {
+                            search_result = Some(SearchResult {
+                                entry,
+                                matches: vec![(i + 1, element.reading == query)],
+                            });
+                        } else {
+                            search_result
+                                .as_mut()
+                                .unwrap()
+                                .matches
+                                .push((i + 1, element.reading == query));
+                        }
+                    }
+                }
+
+                if search_result.is_some() {
+                    search_results.push(search_result.unwrap());
+                }
+            }
+        } else {
+        }
+
+        if search_results.is_empty() {
+            None
+        } else {
+            search_results.sort_by(|a, b| b.score().total_cmp(&a.score()));
+
+            let mut results: Vec<&jmdict::Entry> = Vec::new();
+            for result in search_results.iter() {
+                results.push(result.entry);
+            }
+
+            Some(results)
+        }
+    }
 }
 
 fn create_jmdict_json(xml_path: &str, json_path: &str) -> io::Result<Output> {

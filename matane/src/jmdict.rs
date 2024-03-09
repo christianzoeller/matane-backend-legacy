@@ -93,6 +93,31 @@ pub mod util {
             }
         }
 
+        pub fn english_meanings(&self) -> Option<String> {
+            let meanings = self
+                .senses
+                .iter()
+                .filter_map(|s| match s.glosses.as_ref() {
+                    Some(g) => Some(
+                        g.iter()
+                            .filter_map(|g| match g.language.as_ref() {
+                                Some(_) => None,
+                                None => Some(&*g.word),
+                            })
+                            .collect::<Vec<&str>>(),
+                    ),
+                    None => None,
+                })
+                .flatten()
+                .collect::<Vec<&str>>();
+
+            if meanings.is_empty() {
+                None
+            } else {
+                Some(meanings.join(", "))
+            }
+        }
+
         pub fn meaning_groups(&self) -> Vec<MeaningGroup> {
             self.senses
                 .iter()
