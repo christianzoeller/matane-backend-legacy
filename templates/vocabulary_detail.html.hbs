@@ -37,6 +37,40 @@
         {{/each}}
     </ol>
     {{/if}}
+
+    {{#unless context.model.is_kana_only }}
+    <h2 class="my-5">Kanji contained in this word</h2>
+
+
+    <div class="list-group mt-4">
+        {{#each context.model.kanji_in_word as |kanji|}}
+        <a href="../../kanji/id/{{ kanji.id }}" class="list-group-item">
+            <div class="row pt-2 align-items-center h-100">
+                <div class="col-auto px-4 align-items-center">
+                    <h2>{{ kanji.literal }}</h2>
+                </div>
+
+                <div class="col-auto">
+                    {{#if (is_some_string kanji.meanings) }}
+                    <p><span class="bodyLarge">{{ unwrap_string kanji.meanings }}</span></p>
+                    {{/if}}
+
+                    {{#if (is_some_string kanji.kunyomi) }}
+                    <p><span style="font-weight: bold">Kunyomi:</span> {{ unwrap_string kanji.kunyomi }}</p>
+                    {{/if}}
+
+                    {{#if (is_some_string kanji.onyomi) }}
+                    <p><span style="font-weight: bold">Onyomi:</span> {{ unwrap_string kanji.onyomi }}</p>
+                    {{/if}}
+                </div>
+            </div>
+        </a>
+        {{/each}}
+    </div>
+
+    <div class="mt-5 mb-5"></div>
+
+    {{/unless}}
 </div>
 
 {{/inline}}

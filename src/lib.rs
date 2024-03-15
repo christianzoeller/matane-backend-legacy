@@ -1,4 +1,9 @@
 pub mod controllers {
+    pub mod api {
+        pub mod kanji;
+        pub mod vocabulary;
+    }
+
     pub mod kanji;
     pub mod vocabulary;
 }

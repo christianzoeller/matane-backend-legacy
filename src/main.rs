@@ -29,6 +29,20 @@ async fn main() {
         .manage(japanese_dictionary)
         .mount("/", routes![index])
         .mount(
+            "/api/kanji/",
+            routes![
+                controllers::api::kanji::get_by_id,
+                controllers::api::kanji::get_entry_by_id
+            ],
+        )
+        .mount(
+            "/api/vocabulary/",
+            routes![
+                controllers::api::vocabulary::get_by_id,
+                controllers::api::vocabulary::get_entry_by_id
+            ],
+        )
+        .mount(
             "/kanji/",
             routes![
                 controllers::kanji::get_by_id,

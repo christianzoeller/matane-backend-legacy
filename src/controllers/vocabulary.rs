@@ -3,7 +3,7 @@ use rocket::{get, State};
 use rocket_dyn_templates::{context, Template};
 
 use crate::{
-    database::vocabulary::JapaneseDictionaryPtr,
+    database::{kanji::KanjiDictionaryPtr, vocabulary::JapaneseDictionaryPtr},
     models::{
         common::DefaultContext,
         vocabulary::{
@@ -13,36 +13,31 @@ use crate::{
 };
 
 #[get("/id/<id>")]
-pub fn get_by_id(id: u32, japanese_dictionary: &State<JapaneseDictionaryPtr>) -> Template {
+pub fn get_by_id(
+    id: u32,
+    japanese_dictionary: &State<JapaneseDictionaryPtr>,
+    kanji_dictionary: &State<KanjiDictionaryPtr>,
+) -> Option<Template> {
     match japanese_dictionary.get_by_id(id) {
         Some(e) => {
-            let main_word = match e.main_word() {
-                Some(w) => w,
-                None => "".to_string(),
-            };
-
-            let unrestricted_readings = if !e.is_kana_only() {
-                Some(e.unrestricted_readings().join(", "))
-            } else {
-                None
-            };
-
-            let word_readings_groups = e.word_readings_groups();
+            let model =
+                match VocabularyDetailModel::new(e, |id| kanji_dictionary.get_by_literal(id)) {
+                    Some(m) => m,
+                    None => return None,
+                };
 
             let context = DefaultContext {
-                page_title: format!("Entry for {main_word}"),
+                page_title: format!("Entry for {:?}", model.main_word),
                 search_endpoint: "../search".to_owned(),
-                model: VocabularyDetailModel {
-                    main_word,
-                    unrestricted_readings,
-                    meaning_groups: e.meaning_groups(),
-                    has_variants: word_readings_groups.len() > 1,
-                    word_readings_groups,
-                },
+                model,
             };
-            Template::render("vocabulary_detail", context! {context: &context})
+
+            Some(Template::render(
+                "vocabulary_detail",
+                context! {context: &context},
+            ))
         }
-        None => Template::render("error/404", context! {}),
+        None => None,
     }
 }
 

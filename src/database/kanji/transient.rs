@@ -96,6 +96,14 @@ impl<'a> KanjiDictionary for TransientKanjiDictionary<'a> {
         }
     }
 
+    fn get_by_literal(&self, literal: char) -> Option<&kanjidic::Kanji> {
+        let id = literal as u32;
+        match self.kanji.iter().find(|&k| k.id == id) {
+            Some(k) => Some(k),
+            None => None,
+        }
+    }
+
     fn most_common(&self, offset: u32, limit: u32) -> Vec<&kanjidic::Kanji> {
         self.kanji_by_frequency
             .iter()
