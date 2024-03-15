@@ -4,6 +4,7 @@ pub mod controllers {
         pub mod vocabulary;
     }
 
+    pub mod index;
     pub mod kanji;
     pub mod vocabulary;
 }
