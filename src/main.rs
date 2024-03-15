@@ -18,9 +18,15 @@ async fn main() {
         Err(_) => panic!("Failed to create japanese dictionary."),
     };
 
+    let lesson_collection = match database::lesson::new_lesson_collection() {
+        Ok(collection) => collection,
+        Err(_) => panic!("Failed to create lesson collection."),
+    };
+
     rocket::build()
         .manage(kanji_dictionary)
         .manage(japanese_dictionary)
+        .manage(lesson_collection)
         .mount(
             "/",
             routes![controllers::index::index, controllers::index::about],
@@ -30,6 +36,13 @@ async fn main() {
             routes![
                 controllers::api::kanji::get_by_id,
                 controllers::api::kanji::get_entry_by_id
+            ],
+        )
+        .mount(
+            "/api/lesson/",
+            routes![
+                controllers::api::lesson::get_by_id,
+                controllers::api::lesson::get_all
             ],
         )
         .mount(

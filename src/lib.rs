@@ -1,6 +1,7 @@
 pub mod controllers {
     pub mod api {
         pub mod kanji;
+        pub mod lesson;
         pub mod vocabulary;
     }
 
@@ -11,6 +12,7 @@ pub mod controllers {
 
 pub mod database {
     pub mod kanji;
+    pub mod lesson;
     pub mod vocabulary;
 }
 
