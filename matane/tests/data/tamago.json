@@ -1,0 +1,564 @@
+{
+  "id": 1549140,
+  "kanji_elements": [
+    {
+      "kanji": "卵",
+      "info": null,
+      "priorities": ["ichi1", "news1", "nf05"]
+    },
+    {
+      "kanji": "玉子",
+      "info": null,
+      "priorities": ["spec1"]
+    }
+  ],
+  "reading_elements": [
+    {
+      "reading": "たまご",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": null,
+      "priorities": ["ichi1", "news1", "nf05"]
+    }
+  ],
+  "senses": [
+    {
+      "restricted_to_kanji": ["卵"],
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "eggs"
+        },
+        {
+          "language": null,
+          "word": "egg"
+        },
+        {
+          "language": null,
+          "word": "spawn"
+        },
+        {
+          "language": null,
+          "word": "roe"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": ["oft. 玉子 in cooking"],
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "(hen's) egg"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": ["卵"],
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "(an expert) in the making"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": ["卵"],
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "beginning"
+        },
+        {
+          "language": null,
+          "word": "origin"
+        },
+        {
+          "language": null,
+          "word": "infancy"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "dut",
+          "word": "ei"
+        },
+        {
+          "language": "dut",
+          "word": "{i.h.b.} kippenei"
+        },
+        {
+          "language": "dut",
+          "word": "{kindert.} tikkenei"
+        },
+        {
+          "language": "dut",
+          "word": "{volkst.} patroon"
+        },
+        {
+          "language": "dut",
+          "word": "{vulg.} neukpatroon"
+        },
+        {
+          "language": "dut",
+          "word": "{魚の} kuit"
+        },
+        {
+          "language": "dut",
+          "word": "{虱の} neet"
+        },
+        {
+          "language": "dut",
+          "word": "{蛙の} rit"
+        },
+        {
+          "language": "dut",
+          "word": "{牡蠣の} zaad"
+        },
+        {
+          "language": "dut",
+          "word": "{蛇の} broed"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "dut",
+          "word": "{…の～} in de dop"
+        },
+        {
+          "language": "dut",
+          "word": "in spe"
+        },
+        {
+          "language": "dut",
+          "word": "toekomstig"
+        },
+        {
+          "language": "dut",
+          "word": "aankomend"
+        },
+        {
+          "language": "dut",
+          "word": "ontluikend"
+        },
+        {
+          "language": "dut",
+          "word": "in wording"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "fre",
+          "word": "œuf(s)"
+        },
+        {
+          "language": "fre",
+          "word": "œufs de poisson"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "fre",
+          "word": "œuf de poule"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "fre",
+          "word": "(un expert) en devenir"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "fre",
+          "word": "début"
+        },
+        {
+          "language": "fre",
+          "word": "commencement"
+        },
+        {
+          "language": "fre",
+          "word": "origine"
+        },
+        {
+          "language": "fre",
+          "word": "enfance"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Ei"
+        },
+        {
+          "language": "ger",
+          "word": "Laich"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Hühnerei"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Person, die in der Entwicklung zu etw. ist"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Entstehungszustand"
+        },
+        {
+          "language": "ger",
+          "word": "Embryonalzustand"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "hun",
+          "word": "diószén"
+        },
+        {
+          "language": "hun",
+          "word": "kézigránát"
+        },
+        {
+          "language": "hun",
+          "word": "ebihal"
+        },
+        {
+          "language": "hun",
+          "word": "poronty"
+        },
+        {
+          "language": "hun",
+          "word": "őz"
+        },
+        {
+          "language": "hun",
+          "word": "őzborjú"
+        },
+        {
+          "language": "hun",
+          "word": "kézigránát"
+        },
+        {
+          "language": "hun",
+          "word": "pete"
+        },
+        {
+          "language": "hun",
+          "word": "ikra"
+        },
+        {
+          "language": "hun",
+          "word": "őz"
+        },
+        {
+          "language": "hun",
+          "word": "őzborjú"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "rus",
+          "word": "1) яйцо"
+        },
+        {
+          "language": "rus",
+          "word": "2) икра"
+        },
+        {
+          "language": "rus",
+          "word": "3) (перен. сущ.) начинающий"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "slv",
+          "word": "jajce"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "spa",
+          "word": "engendro"
+        },
+        {
+          "language": "spa",
+          "word": "hueva"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "spa",
+          "word": "huevo hervido"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "spa",
+          "word": "huevo"
+        },
+        {
+          "language": "spa",
+          "word": "engendro"
+        },
+        {
+          "language": "spa",
+          "word": "hueva"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "spa",
+          "word": "(un experto) en la preparación"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": 1201190,
+  "kanji_elements": [
+    {
+      "kanji": "海",
+      "info": null,
+      "priorities": ["ichi1", "news1", "nf02"]
+    }
+  ],
+  "reading_elements": [
+    {
+      "reading": "うみ",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": null,
+      "priorities": ["ichi1", "news1", "nf02"]
+    },
+    {
+      "reading": "み",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": ["out-dated or obsolete kana usage"],
+      "priorities": null
+    },
+    {
+      "reading": "わた",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": ["out-dated or obsolete kana usage"],
+      "priorities": null
+    },
+    {
+      "reading": "わだ",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": ["out-dated or obsolete kana usage"],
+      "priorities": null
+    }
+  ],
+  "senses": [
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "sea"
+        },
+        {
+          "language": null,
+          "word": "ocean"
+        },
+        {
+          "language": null,
+          "word": "waters"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "dut",
+          "word": "zee"
+        },
+        {
+          "language": "dut",
+          "word": "oceaan"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "fre",
+          "word": "mer"
+        },
+        {
+          "language": "fre",
+          "word": "océan"
+        },
+        {
+          "language": "fre",
+          "word": "eaux"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Meer"
+        },
+        {
+          "language": "ger",
+          "word": "See"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "See"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "etw., das wie ein Meer ist"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "eine große Menge gleicher Dinge"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Vertiefung im Tuschstein"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "hun",
+          "word": "strand"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "rus",
+          "word": "море"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "slv",
+          "word": "morje"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "spa",
+          "word": "mar"
+        },
+        {
+          "language": "spa",
+          "word": "playa"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "swe",
+          "word": "hav"
+        },
+        {
+          "language": "swe",
+          "word": "strand"
+        }
+      ]
+    }
+  ]
+}

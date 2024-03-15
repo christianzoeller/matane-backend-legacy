@@ -1,6 +1,7 @@
 pub mod hiragana;
 pub mod jmdict;
 pub mod kanjidic;
+pub mod katakana;
 
 pub mod dictionary {
     pub mod kanji;

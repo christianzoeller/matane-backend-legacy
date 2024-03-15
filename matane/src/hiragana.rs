@@ -72,37 +72,37 @@ mod tests {
 
     #[test]
     fn is_standard_hiragana_rejects_non_standard_characters() {
-        assert!(is_hiragana(LOWER_LIMIT));
-        assert!(is_hiragana(UPPER_LIMIT));
-        assert!(is_hiragana('ゐ'));
+        assert!(!is_standard_hiragana(LOWER_LIMIT));
+        assert!(!is_standard_hiragana(UPPER_LIMIT));
+        assert!(!is_standard_hiragana('ゐ'));
     }
 
     #[test]
     fn is_standard_hiragana_works_with_standard_characters() {
-        assert!(is_hiragana('あ'));
-        assert!(is_hiragana('き'));
-        assert!(is_hiragana('ぐ'));
-        assert!(is_hiragana('せ'));
-        assert!(is_hiragana('ぞ'));
-        assert!(is_hiragana('た'));
-        assert!(is_hiragana('で'));
-        assert!(is_hiragana('の'));
-        assert!(is_hiragana('は'));
-        assert!(is_hiragana('び'));
-        assert!(is_hiragana('ぷ'));
-        assert!(is_hiragana('め'));
-        assert!(is_hiragana('よ'));
-        assert!(is_hiragana('ら'));
-        assert!(is_hiragana('を'));
-        assert!(is_hiragana('ん'));
+        assert!(is_standard_hiragana('あ'));
+        assert!(is_standard_hiragana('き'));
+        assert!(is_standard_hiragana('ぐ'));
+        assert!(is_standard_hiragana('せ'));
+        assert!(is_standard_hiragana('ぞ'));
+        assert!(is_standard_hiragana('た'));
+        assert!(is_standard_hiragana('で'));
+        assert!(is_standard_hiragana('の'));
+        assert!(is_standard_hiragana('は'));
+        assert!(is_standard_hiragana('び'));
+        assert!(is_standard_hiragana('ぷ'));
+        assert!(is_standard_hiragana('め'));
+        assert!(is_standard_hiragana('よ'));
+        assert!(is_standard_hiragana('ら'));
+        assert!(is_standard_hiragana('を'));
+        assert!(is_standard_hiragana('ん'));
     }
 
     #[test]
     fn is_standard_hiragana_rejects_non_hiragana_characters() {
-        assert!(!is_hiragana('A'));
-        assert!(!is_hiragana('b'));
-        assert!(!is_hiragana('0'));
-        assert!(!is_hiragana('カ'));
-        assert!(!is_hiragana('海'));
+        assert!(!is_standard_hiragana('A'));
+        assert!(!is_standard_hiragana('b'));
+        assert!(!is_standard_hiragana('0'));
+        assert!(!is_standard_hiragana('カ'));
+        assert!(!is_standard_hiragana('海'));
     }
 }

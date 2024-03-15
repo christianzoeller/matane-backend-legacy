@@ -1,0 +1,117 @@
+{
+  "id": 1283450,
+  "kanji_elements": [
+    {
+      "kanji": "高血圧",
+      "info": null,
+      "priorities": ["news1", "nf12"]
+    }
+  ],
+  "reading_elements": [
+    {
+      "reading": "こうけつあつ",
+      "no_true_reading": null,
+      "restricted_to": null,
+      "info": null,
+      "priorities": ["news1", "nf12"]
+    }
+  ],
+  "senses": [
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": ["noun (common) (futsuumeishi)"],
+      "references": null,
+      "antonyms": null,
+      "fields": ["medicine"],
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": null,
+          "word": "high blood pressure"
+        },
+        {
+          "language": null,
+          "word": "hypertension"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "dut",
+          "word": "{geneesk.} hoge"
+        },
+        {
+          "language": "dut",
+          "word": "verhoogde bloeddruk"
+        },
+        {
+          "language": "dut",
+          "word": "hypertensie"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "ger",
+          "word": "Hypertonie"
+        },
+        {
+          "language": "ger",
+          "word": "Hypertension"
+        },
+        {
+          "language": "ger",
+          "word": "Bluthochdruck"
+        },
+        {
+          "language": "ger",
+          "word": "hoher Blutdruck"
+        }
+      ]
+    },
+    {
+      "restricted_to_kanji": null,
+      "restricted_to_readings": null,
+      "part_of_speech": null,
+      "references": null,
+      "antonyms": null,
+      "fields": null,
+      "misc": null,
+      "info": null,
+      "source_languages": null,
+      "dialects": null,
+      "glosses": [
+        {
+          "language": "rus",
+          "word": "повышенное кровяное давление"
+        }
+      ]
+    }
+  ]
+}

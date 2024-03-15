@@ -59,9 +59,13 @@ pub struct Gloss {
 }
 
 pub mod util {
-    use crate::dictionary::vocabulary::{MeaningGroup, WordReadingsGroup};
+    use crate::{
+        dictionary::vocabulary::{MeaningGroup, WordReadingsGroup},
+        hiragana::is_hiragana,
+        katakana::is_katakana,
+    };
 
-    use super::{Entry, Sense};
+    use super::{Entry, KanjiElement, Sense};
 
     impl Entry {
         pub fn main_word(&self) -> Option<String> {
@@ -90,6 +94,28 @@ pub mod util {
             match self.kanji_elements.as_ref() {
                 Some(e) => e.is_empty(),
                 None => true,
+            }
+        }
+
+        pub fn kanji_in_word(&self, include_alternative_versions: bool) -> Option<Vec<char>> {
+            match self.kanji_elements.as_ref() {
+                Some(elements) => {
+                    if include_alternative_versions {
+                        let kanji_chars: Vec<char> =
+                            elements.iter().map(|e| e.kanji_chars()).flatten().collect();
+                        let mut kanji_chars_no_duplicates = Vec::new();
+                        kanji_chars.iter().for_each(|c| {
+                            if !kanji_chars_no_duplicates.contains(c) {
+                                kanji_chars_no_duplicates.push(*c);
+                            }
+                        });
+
+                        Some(kanji_chars_no_duplicates)
+                    } else {
+                        elements.get(0).map(|e| e.kanji_chars())
+                    }
+                }
+                None => None,
             }
         }
 
@@ -198,6 +224,15 @@ pub mod util {
             languages.dedup();
 
             languages.len()
+        }
+    }
+
+    impl KanjiElement {
+        pub fn kanji_chars(&self) -> Vec<char> {
+            self.kanji
+                .chars()
+                .filter(|c| !(is_hiragana(c.clone()) || is_katakana(c.clone()) || c.is_ascii()))
+                .collect()
         }
     }
 
