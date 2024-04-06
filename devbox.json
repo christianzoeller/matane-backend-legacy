@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetpack-io/devbox/0.10.2/.schema/devbox.schema.json",
   "packages": {
-    "rustup":     "latest",
-    "libiconv":   "latest",
+    "rustup": "latest",
+    "libiconv": "latest",
     "postgresql": "latest",
     "glibcLocales": {
-      "version":   "latest",
+      "version": "latest",
       "platforms": ["x86_64-linux", "aarch64-linux"]
     },
     "darwin.apple_sdk.frameworks.CoreServices": {
@@ -20,11 +20,12 @@
       "export RUSTUP_HOME=$rustupHomeDir",
       "export LIBRARY_PATH=$LIBRARY_PATH:\"$projectDir/nix/profile/default/lib\"",
       "rustup default nightly",
+      "rustup component add rust-analyzer",
       "cargo fetch"
     ],
     "scripts": {
-      "test":       "cargo test -- --show-output",
-      "start":      "cargo run",
+      "test": "cargo test -- --show-output",
+      "start": "cargo run",
       "build-docs": "cargo doc"
     }
   }

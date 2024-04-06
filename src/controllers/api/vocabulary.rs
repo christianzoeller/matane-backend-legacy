@@ -1,4 +1,4 @@
-use matane::jmdict;
+use matane::{dictionary::vocabulary::VocabularyOverview, jmdict};
 use rocket::{get, serde::json::Json, State};
 
 use crate::{
@@ -34,5 +34,32 @@ pub fn get_entry_by_id(
     match japanese_dictionary.get_by_id(id) {
         Some(e) => Some(Json(e)),
         None => None,
+    }
+}
+
+#[get("/search?<query>")]
+pub fn search(
+    query: &str,
+    japanese_dictionary: &State<JapaneseDictionaryPtr>,
+) -> Json<Vec<VocabularyOverview>> {
+    let entries = japanese_dictionary.search(query);
+    match entries.as_ref() {
+        Some(_) => {
+            let results: Vec<VocabularyOverview> = entries
+                .as_ref()
+                .unwrap()
+                .iter()
+                .filter_map(|e| match VocabularyOverview::new(e) {
+                    Ok(e) => Some(e),
+                    Err(e) => {
+                        println!("Failed to create vocabulary overview: {:?}", e);
+                        None
+                    }
+                })
+                .collect();
+
+            Json(results)
+        }
+        None => Json(Vec::new()),
     }
 }

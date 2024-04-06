@@ -49,7 +49,8 @@ async fn main() {
             "/api/vocabulary/",
             routes![
                 controllers::api::vocabulary::get_by_id,
-                controllers::api::vocabulary::get_entry_by_id
+                controllers::api::vocabulary::get_entry_by_id,
+                controllers::api::vocabulary::search
             ],
         )
         .mount(
