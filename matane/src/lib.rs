@@ -6,5 +6,6 @@ pub mod lesson;
 
 pub mod dictionary {
     pub mod kanji;
+    pub mod transformations;
     pub mod vocabulary;
 }
