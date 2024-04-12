@@ -1,13 +1,28 @@
+use std::env;
+
 use matane_rs::{controllers, database};
 use rocket::routes;
 use rocket_dyn_templates::handlebars::handlebars_helper;
 use rocket_dyn_templates::Template;
+use sqlx::postgres::PgPool;
 
 handlebars_helper!(is_some_string: |optional: Option<String>| optional.is_some());
 handlebars_helper!(unwrap_string: |optional: Option<String>| optional.unwrap());
 
 #[rocket::main]
 async fn main() {
+    let database_url = match env::var("DATABASE_URL") {
+        Ok(url) => url,
+        Err(_) => panic!("DATABASE_URL environment variable not set."),
+    };
+    let pg_pool = match PgPool::connect(&*database_url).await {
+        Ok(pool) => pool,
+        Err(_) => panic!("Failed to connect to database."),
+    };
+
+    // To not have the compiler complain about unused variables
+    print!("{:?}", pg_pool);
+
     let kanji_dictionary = match database::kanji::new_kanji_dictionary() {
         Ok(dictionary) => dictionary,
         Err(_) => panic!("Failed to create kanji dictionary."),

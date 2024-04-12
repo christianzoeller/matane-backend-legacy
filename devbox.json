@@ -10,6 +10,9 @@
     },
     "darwin.apple_sdk.frameworks.CoreServices": {
       "platforms": ["aarch64-darwin", "x86_64-darwin"]
+    },
+    "darwin.apple_sdk.frameworks.SystemConfiguration": {
+      "platforms": ["aarch64-darwin", "x86_64-darwin"]
     }
   },
   "shell": {
@@ -19,9 +22,12 @@
       "mkdir -p $rustupHomeDir",
       "export RUSTUP_HOME=$rustupHomeDir",
       "export LIBRARY_PATH=$LIBRARY_PATH:\"$projectDir/nix/profile/default/lib\"",
+      "export DATABASE_URL=\"postgres://localhost/matane-db\"",
       "rustup default nightly",
       "rustup component add rust-analyzer",
-      "cargo fetch"
+      "cargo install sqlx-cli",
+      "cargo fetch",
+      "devbox services start postgresql"
     ],
     "scripts": {
       "test": "cargo test -- --show-output",
