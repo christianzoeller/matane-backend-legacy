@@ -1,6 +1,0 @@
-CREATE TABLE IF NOT EXISTS users
-(
-    id          BIGSERIAL PRIMARY KEY,
-    name        CHARACTER VARYING(32)    NOT NULL,
-    password    CHARACTER VARYING(64) NOT NULL
-);
