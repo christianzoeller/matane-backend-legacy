@@ -8,12 +8,6 @@ handlebars_helper!(unwrap_string: |optional: Option<String>| optional.unwrap());
 
 #[rocket::main]
 async fn main() {
-    let authentication_service = match database::authentication::new_authentication_service().await
-    {
-        Ok(service) => service,
-        Err(_) => panic!("Failed to create authentication service."),
-    };
-
     let kanji_dictionary = match database::kanji::new_kanji_dictionary() {
         Ok(dictionary) => dictionary,
         Err(_) => panic!("Failed to create kanji dictionary."),
@@ -30,21 +24,12 @@ async fn main() {
     };
 
     rocket::build()
-        .manage(authentication_service)
         .manage(kanji_dictionary)
         .manage(japanese_dictionary)
         .manage(lesson_collection)
         .mount(
             "/",
             routes![controllers::index::index, controllers::index::about],
-        )
-        .mount(
-            "/api/authentication/",
-            routes![
-                controllers::api::authentication::register,
-                controllers::api::authentication::login,
-                controllers::api::authentication::delete_user
-            ],
         )
         .mount(
             "/api/kanji/",
