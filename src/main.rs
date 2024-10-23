@@ -1,3 +1,5 @@
+use std::net::{IpAddr, Ipv4Addr};
+
 use matane_rs::{controllers, database};
 use rocket::routes;
 use rocket_dyn_templates::handlebars::handlebars_helper;
@@ -23,7 +25,14 @@ async fn main() {
         Err(_) => panic!("Failed to create lesson collection."),
     };
 
+    let config = rocket::Config {
+        address: IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)),
+        port: 8080,
+        ..Default::default()
+    };
+
     rocket::build()
+        .configure(&config)
         .manage(kanji_dictionary)
         .manage(japanese_dictionary)
         .manage(lesson_collection)

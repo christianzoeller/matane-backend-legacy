@@ -86,5 +86,6 @@ pub fn get_most_common(
     Template::render("kanji_list", context! {context: &context})
 }
 
-const MOST_FREQUENT_DESCRIPTION: &str = "These are the most commonly used Kanji. The order follows the ranking \
-    given by the <a href=\"https://www.edrdg.org/wiki/index.php/KANJIDIC_Project\">KANJIDIC project</a>.";
+const MOST_FREQUENT_DESCRIPTION: &str =
+    "These are the most commonly used Kanji. The order follows the ranking \
+    given by the KANJIDIC project.";

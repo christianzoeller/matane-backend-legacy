@@ -1,0 +1,14 @@
+services:
+  matane-rs:
+    restart: on-failure
+    build:
+      dockerfile: ./Dockerfile
+      context: .
+      args:
+        kanjidic_xml_path: ${KANJIDIC_XML_PATH}
+        kanjidic_json_path: ${KANJIDIC_JSON_PATH}
+        jmdict_xml_path: ${JMDICT_XML_PATH}
+        jmdict_json_path: ${JMDICT_JSON_PATH}
+        lesson_directory_path: ${LESSON_DIRECTORY_PATH}
+    ports:
+      - "8080:8080"

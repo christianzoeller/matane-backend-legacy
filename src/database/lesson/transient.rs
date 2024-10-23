@@ -30,6 +30,14 @@ impl fmt::Display for TransientLessonCollectionError {
 
 impl<'a> TransientLessonCollection<'a> {
     pub fn new() -> Result<Self> {
+        // Currently ok as we do not display the lessons
+        let empty_lessons_box: Box<Vec<Lesson>> = Box::new(Vec::new());
+        let static_empty_lessons = Box::leak(empty_lessons_box);
+        let empty_lessons = static_empty_lessons.iter().map(|l| l).collect();
+        return Ok(Self {
+            lessons: empty_lessons,
+        });
+
         if dotenvy::dotenv().is_err() {
             return Err(TransientLessonCollectionError::FailedToReadEnvironmentVariables);
         }

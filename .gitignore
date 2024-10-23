@@ -3,5 +3,8 @@
 /assets
 .env
 
+# Files containing secrets
+deploy.zsh
+
 # IDE-related files
 /.idea
