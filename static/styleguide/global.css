@@ -106,7 +106,6 @@
     font-weight: normal;
     line-height: 1.5rem;
 }
-
 .body-medium {
     color: var(--on-surface);
     font-family: Helvetica, Arial, sans-serif;
@@ -114,11 +113,86 @@
     font-weight: normal;
     line-height: 1.25rem;
 }
-
 .body-small {
     color: var(--on-surface);
     font-family: Helvetica, Arial, sans-serif;
     font-size: 0.75rem;
     font-weight: normal;
     line-height: 1rem;
+}
+
+/* Define breakpoint limits */
+
+/*
+Please note that these can currently not be used in media queries.
+They are still listed up here to establish a single source of truth
+of what they should be.
+*/
+
+:root {
+    --tablet-breakpoint: 600px; /* Android: compact -> medium breakpoint */
+    --laptop-breakpoint: 992px; /* W3Schools: Laptop / desktops breakpoint */
+    --ultra-wide-breakpoint: 2000px; /* Custom breakpoint for larger than 1080p devices */
+}
+
+/* Remove all default margins and paddings */
+body,
+html {
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+}
+
+ol,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* Main background */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--surface);
+}
+
+/* Default container and corresponding break points */
+.main {
+    width: 90%;
+    margin: auto;
+    flex: 1;
+    padding: 20px 0;
+}
+
+@media only screen and (min-width: 600px) {
+    .main {
+        width: 80%;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .main {
+        width: 70%;
+    }
+}
+
+@media only screen and (min-width: 2000px) {
+    .main {
+        width: 50%;
+    }
 }
