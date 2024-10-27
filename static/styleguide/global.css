@@ -54,3 +54,71 @@
         --scrim: #000000;
     }
 }
+
+/* Define text properties  */
+.headline-large {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 2.5rem;
+}
+.headline-medium {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1.75rem;
+    font-weight: bold;
+    line-height: 2.25rem;
+}
+.headline-small {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 2rem;
+}
+.title-large {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1.375rem;
+    font-weight: bolder;
+    line-height: 1.75rem;
+}
+.title-medium {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bolder;
+    line-height: 1.5rem;
+}
+.title-small {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: bolder;
+    line-height: 1.25rem;
+}
+
+.body-large {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.5rem;
+}
+
+.body-medium {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: normal;
+    line-height: 1.25rem;
+}
+
+.body-small {
+    color: var(--on-surface);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: normal;
+    line-height: 1rem;
+}
