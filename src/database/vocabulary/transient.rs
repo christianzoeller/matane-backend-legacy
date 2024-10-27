@@ -169,6 +169,7 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
                 }
             }
         } else {
+            let query_lowercase = query.to_lowercase();
             for entry in self.entries.iter() {
                 let mut search_result: Option<SearchResult> = None;
                 for (i, sense) in entry.senses.iter().enumerate() {
@@ -179,23 +180,25 @@ impl<'a> JapaneseDictionary for TransientJapaneseDictionary<'a> {
                                     continue;
                                 }
 
-                                let contains = gloss.word.contains(query);
+                                let word = gloss.word.to_lowercase();
+                                let contains = word.contains(&query_lowercase);
                                 if !contains {
                                     continue;
                                 }
 
+                                let exact_match = word == query_lowercase;
                                 let position = (i + 1) * (j + 1);
                                 if search_result.is_none() {
                                     search_result = Some(SearchResult {
                                         entry,
-                                        matches: vec![(position, gloss.word == query)],
+                                        matches: vec![(position, exact_match)],
                                     });
                                 } else {
                                     search_result
                                         .as_mut()
                                         .unwrap()
                                         .matches
-                                        .push((position, gloss.word == query));
+                                        .push((position, exact_match));
                                 }
                             }
                         }
