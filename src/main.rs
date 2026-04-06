@@ -44,7 +44,8 @@ async fn main() {
             "/api/kanji/",
             routes![
                 controllers::api::kanji::get_by_id,
-                controllers::api::kanji::get_entry_by_id
+                controllers::api::kanji::get_entry_by_id,
+                controllers::api::kanji::get_most_frequent
             ],
         )
         //.mount(
