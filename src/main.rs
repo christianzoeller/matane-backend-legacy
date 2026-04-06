@@ -20,10 +20,10 @@ async fn main() {
         Err(_) => panic!("Failed to create japanese dictionary."),
     };
 
-    let lesson_collection = match database::lesson::new_lesson_collection() {
-        Ok(collection) => collection,
-        Err(_) => panic!("Failed to create lesson collection."),
-    };
+    //let lesson_collection = match database::lesson::new_lesson_collection() {
+    //    Ok(collection) => collection,
+    //    Err(_) => panic!("Failed to create lesson collection."),
+    //};
 
     let config = rocket::Config {
         address: IpAddr::V4(Ipv4Addr::new(0, 0, 0, 0)),
@@ -35,7 +35,7 @@ async fn main() {
         .configure(&config)
         .manage(kanji_dictionary)
         .manage(japanese_dictionary)
-        .manage(lesson_collection)
+        //.manage(lesson_collection)
         .mount(
             "/",
             routes![controllers::index::index, controllers::index::about],
@@ -47,13 +47,13 @@ async fn main() {
                 controllers::api::kanji::get_entry_by_id
             ],
         )
-        .mount(
-            "/api/lesson/",
-            routes![
-                controllers::api::lesson::get_by_id,
-                controllers::api::lesson::get_all
-            ],
-        )
+        //.mount(
+        //    "/api/lesson/",
+        //    routes![
+        //        controllers::api::lesson::get_by_id,
+        //        controllers::api::lesson::get_all
+        //    ],
+        //)
         .mount(
             "/api/vocabulary/",
             routes![
