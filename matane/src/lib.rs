@@ -8,6 +8,7 @@ pub mod radkfile;
 
 pub mod dictionary {
     pub mod kanji;
+    pub mod radical;
     pub mod transformations;
     pub mod vocabulary;
 }

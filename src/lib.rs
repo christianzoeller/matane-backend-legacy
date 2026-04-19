@@ -13,6 +13,7 @@ pub mod controllers {
 pub mod database {
     pub mod kanji;
     pub mod lesson;
+    pub mod radical;
     pub mod vocabulary;
 }
 

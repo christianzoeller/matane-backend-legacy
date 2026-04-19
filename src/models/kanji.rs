@@ -1,4 +1,4 @@
-use matane::{dictionary::kanji::KanjiOverview, kanjidic, kradfile};
+use matane::{dictionary::kanji::KanjiOverview, kanjidic};
 use rocket::serde::{Deserialize, Serialize};
 
 use super::common::Pagination;

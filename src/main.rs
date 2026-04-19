@@ -20,6 +20,11 @@ async fn main() {
         Err(_) => panic!("Failed to create japanese dictionary."),
     };
 
+    let radical_dictionary = match database::radical::new_radical_dicationary() {
+        Ok(dictionary) => dictionary,
+        Err(_) => panic!("Failed to create radical dictionary."),
+    };
+
     //let lesson_collection = match database::lesson::new_lesson_collection() {
     //    Ok(collection) => collection,
     //    Err(_) => panic!("Failed to create lesson collection."),
@@ -35,6 +40,7 @@ async fn main() {
         .configure(&config)
         .manage(kanji_dictionary)
         .manage(japanese_dictionary)
+        .manage(radical_dictionary)
         //.manage(lesson_collection)
         .mount(
             "/",
