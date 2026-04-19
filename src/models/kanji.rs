@@ -18,32 +18,46 @@ pub struct KanjiDetailModel {
     pub literal: String,
     pub taught_in_grade: Option<String>,
     pub groups: Vec<ReadingMeaningGroupModel>,
+    pub nanori: Option<String>,
     pub radicals: Option<Vec<String>>,
 }
 
 impl KanjiDetailModel {
     pub fn new(kanji: &kanjidic::Kanji, radicals: Option<&Vec<char>>) -> Self {
-        let groups = if kanji.reading_meaning.is_some() {
-            let reading_meaning = kanji.reading_meaning.as_ref().unwrap();
-            if reading_meaning.groups.is_some() {
-                let rm_groups = reading_meaning.groups.as_ref().unwrap();
-                rm_groups
+        let literal = kanji.literal.clone();
+        let taught_in_grade = kanji.misc.taught_in_grade();
+        let radical_strings = radicals.map(|chars| chars.iter().map(|c| c.to_string()).collect());
+        if let Some(reading_meaning) = kanji.reading_meaning.as_ref() {
+            let nanori = reading_meaning.nanori.as_ref().map(|n| n.join(", "));
+            if let Some(groups) = reading_meaning.groups.as_ref() {
+                let reading_meaning_groups = groups
                     .iter()
                     .map(|g| ReadingMeaningGroupModel::new(g))
-                    .collect()
-            } else {
-                vec![]
-            }
-        } else {
-            vec![]
-        };
+                    .collect();
 
-        let radical_strings = radicals.map(|chars| chars.iter().map(|c| c.to_string()).collect());
+                return Self {
+                    literal,
+                    groups: reading_meaning_groups,
+                    taught_in_grade,
+                    nanori,
+                    radicals: radical_strings,
+                };
+            } else {
+                return Self {
+                    literal,
+                    groups: vec![],
+                    taught_in_grade,
+                    nanori,
+                    radicals: radical_strings,
+                };
+            }
+        }
 
         Self {
-            literal: kanji.literal.clone(),
-            groups,
-            taught_in_grade: kanji.misc.taught_in_grade(),
+            literal,
+            groups: vec![],
+            taught_in_grade,
+            nanori: None,
             radicals: radical_strings,
         }
     }
