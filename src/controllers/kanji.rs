@@ -14,10 +14,12 @@ pub fn get_by_id(id: u32, kanji_dictionary: &State<KanjiDictionaryPtr>) -> Templ
     let k = kanji_dictionary.get_by_id(id);
 
     if let Some(k) = k {
+        let radicals = kanji_dictionary.get_radicals_for_kanji_by_literal(&k.literal);
+
         let context = DefaultContext {
             page_title: format!("Kanji {:?}", k.literal),
             search_endpoint: "../../vocabulary/search".to_owned(),
-            model: KanjiDetailModel::new(k),
+            model: KanjiDetailModel::new(k, radicals),
         };
         Template::render("kanji_detail", context! {context: &context})
     } else {

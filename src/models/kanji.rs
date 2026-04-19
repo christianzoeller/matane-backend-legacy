@@ -1,4 +1,4 @@
-use matane::{dictionary::kanji::KanjiOverview, kanjidic};
+use matane::{dictionary::kanji::KanjiOverview, kanjidic, kradfile};
 use rocket::serde::{Deserialize, Serialize};
 
 use super::common::Pagination;
@@ -16,12 +16,13 @@ pub struct KanjiListModel {
 #[derive(Serialize, Deserialize)]
 pub struct KanjiDetailModel {
     pub literal: String,
-    pub groups: Vec<ReadingMeaningGroupModel>,
     pub taught_in_grade: Option<String>,
+    pub groups: Vec<ReadingMeaningGroupModel>,
+    pub radicals: Option<Vec<String>>,
 }
 
 impl KanjiDetailModel {
-    pub fn new(kanji: &kanjidic::Kanji) -> Self {
+    pub fn new(kanji: &kanjidic::Kanji, radicals: Option<&Vec<char>>) -> Self {
         let groups = if kanji.reading_meaning.is_some() {
             let reading_meaning = kanji.reading_meaning.as_ref().unwrap();
             if reading_meaning.groups.is_some() {
@@ -37,10 +38,13 @@ impl KanjiDetailModel {
             vec![]
         };
 
+        let radical_strings = radicals.map(|chars| chars.iter().map(|c| c.to_string()).collect());
+
         Self {
             literal: kanji.literal.clone(),
             groups,
             taught_in_grade: kanji.misc.taught_in_grade(),
+            radicals: radical_strings,
         }
     }
 }

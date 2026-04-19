@@ -8,6 +8,8 @@ pub trait KanjiDictionary {
     fn get_by_literal(&self, literal: char) -> Option<&kanjidic::Kanji>;
 
     fn most_common(&self, offset: u32, limit: u32) -> Vec<&kanjidic::Kanji>;
+
+    fn get_radicals_for_kanji_by_literal(&self, literal: &str) -> Option<&Vec<char>>;
 }
 
 pub type KanjiDictionaryPtr = Box<dyn KanjiDictionary + Send + Sync>;

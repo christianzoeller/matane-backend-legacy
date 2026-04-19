@@ -15,7 +15,10 @@ pub fn get_by_id(
     kanji_dictionary: &State<KanjiDictionaryPtr>,
 ) -> Option<Json<KanjiDetailModel>> {
     match kanji_dictionary.get_by_id(id) {
-        Some(k) => Some(Json(KanjiDetailModel::new(k))),
+        Some(k) => {
+            let radicals = kanji_dictionary.get_radicals_for_kanji_by_literal(&k.literal);
+            Some(Json(KanjiDetailModel::new(k, radicals)))
+        }
         None => None,
     }
 }
