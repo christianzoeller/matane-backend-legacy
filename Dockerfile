@@ -30,8 +30,12 @@ COPY ./templates/. /projects/bin/templates/.
 
 ARG kanjidic_json_path
 ARG jmdict_json_path
+ARG kradfile_path
+ARG radkfile_path
 COPY --from=prepare-assets /code/matane-rs/assets/kanjidic.json ${kanjidic_json_path}
 COPY --from=prepare-assets /code/matane-rs/assets/jmdict.json ${jmdict_json_path}
+COPY ${kradfile_path} ${kradfile_path}
+COPY ${radkfile_path} ${radkfile_path}
 
 EXPOSE 8080
 ENTRYPOINT [ "/projects/bin/matane-rs", "--port 8080" ]
