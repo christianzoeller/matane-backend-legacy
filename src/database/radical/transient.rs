@@ -12,6 +12,7 @@ use matane::{
 use crate::database::radical::RadicalDictionary;
 
 pub struct TransientRadicalDictionary {
+    number_of_radicals: u32,
     radicals: Vec<RadicalDetail>,
 }
 
@@ -23,6 +24,7 @@ pub enum TransientRadicalDictionaryError {
     FailedToParseRadkfile(io::Error),
     FailedToParseStrokeCount(num::ParseIntError),
     FailedToCreateRadicalDetail(RadicalDetailError),
+    FailedToGetNumberOfRadicals(num::TryFromIntError),
 }
 
 impl From<dotenvy::Error> for TransientRadicalDictionaryError {
@@ -49,6 +51,12 @@ impl From<RadicalDetailError> for TransientRadicalDictionaryError {
     }
 }
 
+impl From<num::TryFromIntError> for TransientRadicalDictionaryError {
+    fn from(error: num::TryFromIntError) -> Self {
+        TransientRadicalDictionaryError::FailedToGetNumberOfRadicals(error)
+    }
+}
+
 impl fmt::Display for TransientRadicalDictionaryError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -63,6 +71,9 @@ impl fmt::Display for TransientRadicalDictionaryError {
             }
             TransientRadicalDictionaryError::FailedToCreateRadicalDetail(e) => {
                 write!(f, "Failed to create RadicalDetail:\n{}", e)
+            }
+            TransientRadicalDictionaryError::FailedToGetNumberOfRadicals(e) => {
+                write!(f, "Failed to get number of radicals:\n{}", e)
             }
         }
     }
@@ -79,23 +90,28 @@ impl TransientRadicalDictionary {
             .map(|r| RadicalDetail::new(r))
             .collect::<std::result::Result<Vec<_>, _>>()?;
 
-        Ok(Self { radicals })
+        let number_of_radicals = u32::try_from(radicals.len())?;
+
+        Ok(Self {
+            number_of_radicals,
+            radicals,
+        })
     }
 }
 
 impl<'a> RadicalDictionary for TransientRadicalDictionary {
-    fn get_by_literal(&self, literal: char) -> Option<&RadicalDetail> {
-        match self
-            .radicals
-            .iter()
-            .find(|&r| r.literal == literal.to_string())
-        {
+    fn get_by_literal(&self, literal: &str) -> Option<&RadicalDetail> {
+        match self.radicals.iter().find(|&r| r.literal == literal) {
             Some(radical) => Some(radical),
             None => None,
         }
     }
 
-    fn list(&self, offset: u32, limit: u32) -> Vec<RadicalOverview> {
+    fn get_number_of_radicals(&self) -> u32 {
+        self.number_of_radicals
+    }
+
+    fn list(&self, offset: u32, limit: u8) -> Vec<RadicalOverview> {
         let list = self
             .radicals
             .iter()

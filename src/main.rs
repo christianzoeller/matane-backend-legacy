@@ -62,6 +62,13 @@ async fn main() {
         //    ],
         //)
         .mount(
+            "/api/radical/",
+            routes![
+                controllers::api::radical::get_by_literal,
+                controllers::api::radical::list
+            ],
+        )
+        .mount(
             "/api/vocabulary/",
             routes![
                 controllers::api::vocabulary::get_by_id,

@@ -5,9 +5,10 @@ use crate::database::radical::transient::TransientRadicalDictionary;
 mod transient;
 
 pub trait RadicalDictionary {
-    fn get_by_literal(&self, literal: char) -> Option<&RadicalDetail>;
+    fn get_by_literal(&self, literal: &str) -> Option<&RadicalDetail>;
 
-    fn list(&self, offset: u32, limit: u32) -> Vec<RadicalOverview>;
+    fn get_number_of_radicals(&self) -> u32;
+    fn list(&self, offset: u32, limit: u8) -> Vec<RadicalOverview>;
 }
 
 pub type RadicalDictionaryPtr = Box<dyn RadicalDictionary + Send + Sync>;
