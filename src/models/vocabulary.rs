@@ -32,7 +32,7 @@ pub struct VocabularySearchResultsModel {
 impl VocabularyDetailModel {
     pub fn new<'a>(
         entry: &jmdict::Entry,
-        mut get_kanji: impl FnMut(char) -> Option<&'a kanjidic::Kanji>,
+        mut get_kanji: impl FnMut(&str) -> Option<&'a kanjidic::Kanji>,
     ) -> Option<Self> {
         let main_word = match entry.main_word() {
             Some(w) => w,
@@ -50,7 +50,7 @@ impl VocabularyDetailModel {
         let mut kanji_in_word = Vec::new();
         if let Some(kanji_chars) = entry.kanji_in_word(true) {
             for c in kanji_chars {
-                if let Some(kanji) = get_kanji(c) {
+                if let Some(kanji) = get_kanji(&c.to_string()) {
                     if let Ok(kanji_overview) = KanjiOverview::new(kanji) {
                         kanji_in_word.push(kanji_overview);
                     }

@@ -23,6 +23,20 @@ pub fn get_by_id(
     }
 }
 
+#[get("/literal/<literal>")]
+pub fn get_by_literal(
+    literal: &str,
+    kanji_dictionary: &State<KanjiDictionaryPtr>,
+) -> Option<Json<KanjiDetailModel>> {
+    match kanji_dictionary.get_by_literal(literal) {
+        Some(k) => {
+            let radicals = kanji_dictionary.get_radicals_for_kanji_by_literal(literal);
+            Some(Json(KanjiDetailModel::new(k, radicals)))
+        }
+        None => None,
+    }
+}
+
 #[get("/entry/id/<id>")]
 pub fn get_entry_by_id(
     id: u32,

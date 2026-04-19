@@ -131,9 +131,8 @@ impl<'a> KanjiDictionary for TransientKanjiDictionary<'a> {
         }
     }
 
-    fn get_by_literal(&self, literal: char) -> Option<&kanjidic::Kanji> {
-        let id = literal as u32;
-        match self.kanji.iter().find(|&k| k.id == id) {
+    fn get_by_literal(&self, literal: &str) -> Option<&kanjidic::Kanji> {
+        match self.kanji.iter().find(|&k| k.literal == literal) {
             Some(k) => Some(k),
             None => None,
         }

@@ -5,7 +5,7 @@ mod transient;
 
 pub trait KanjiDictionary {
     fn get_by_id(&self, id: u32) -> Option<&kanjidic::Kanji>;
-    fn get_by_literal(&self, literal: char) -> Option<&kanjidic::Kanji>;
+    fn get_by_literal(&self, literal: &str) -> Option<&kanjidic::Kanji>;
 
     fn most_common(&self, offset: u32, limit: u32) -> Vec<&kanjidic::Kanji>;
 

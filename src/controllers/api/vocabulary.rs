@@ -17,11 +17,12 @@ pub fn get_by_id(
 ) -> Option<Json<VocabularyDetailModel>> {
     match japanese_dictionary.get_by_id(id) {
         Some(e) => {
-            let response =
-                match VocabularyDetailModel::new(e, |id| kanji_dictionary.get_by_literal(id)) {
-                    Some(m) => m,
-                    None => return None,
-                };
+            let response = match VocabularyDetailModel::new(e, |literal| {
+                kanji_dictionary.get_by_literal(literal)
+            }) {
+                Some(m) => m,
+                None => return None,
+            };
 
             return Some(Json(response));
         }
