@@ -22,7 +22,7 @@ COPY ./Cargo.toml ./Cargo.toml
 COPY ./rust-toolchain.toml ./rust-toolchain.toml
 RUN cargo build --release
 
-FROM rust:1.82
+FROM debian:bookworm-slim
 WORKDIR /projects/bin
 COPY --from=build /code/matane-rs/src/target/release/matane-rs .
 COPY .env /projects/bin/.env
@@ -38,4 +38,4 @@ COPY ${kradfile_path} ${kradfile_path}
 COPY ${radkfile_path} ${radkfile_path}
 
 EXPOSE 8080
-ENTRYPOINT [ "/projects/bin/matane-rs", "--port 8080" ]
+ENTRYPOINT [ "/projects/bin/matane-rs", "--port", "8080" ]
