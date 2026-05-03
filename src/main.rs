@@ -67,8 +67,10 @@ async fn main() {
         .mount(
             "/api/radical/",
             routes![
+                controllers::api::radical::get_all,
                 controllers::api::radical::get_by_literal,
-                controllers::api::radical::list
+                controllers::api::radical::list,
+                controllers::api::radical::get_kanji_containing_radicals
             ],
         )
         .mount(
