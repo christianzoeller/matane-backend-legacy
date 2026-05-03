@@ -42,10 +42,12 @@ async fn main() {
         .manage(japanese_dictionary)
         .manage(radical_dictionary)
         //.manage(lesson_collection)
+        /*
         .mount(
             "/",
             routes![controllers::index::index, controllers::index::about],
         )
+        */
         .mount(
             "/api/kanji/",
             routes![
@@ -77,6 +79,7 @@ async fn main() {
                 controllers::api::vocabulary::search
             ],
         )
+        /*
         .mount(
             "/kanji/",
             routes![
@@ -92,6 +95,7 @@ async fn main() {
                 controllers::vocabulary::search,
             ],
         )
+        */
         .attach(Template::custom(|engines| {
             engines
                 .handlebars
