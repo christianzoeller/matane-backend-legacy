@@ -13,4 +13,4 @@ services:
         radkfile_path: ${RADKFILE_PATH}
         lesson_directory_path: ${LESSON_DIRECTORY_PATH}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8082:8080"
